@@ -1,0 +1,1248 @@
+{
+  "weeks": [
+    {
+      "number": 1,
+      "title": "Where do I stand? Streams, and what AI actually is",
+      "unlock_date": "2027-04-19 00:00:00",
+      "summary": "Interest questionnaire, your first PCM taster, and the truth about how an AI model works."
+    },
+    {
+      "number": 2,
+      "title": "Try every stream, learn to prompt",
+      "unlock_date": "2027-04-26 00:00:00",
+      "summary": "Four tasters at real Class 11 depth, prompting that works, studying with AI without cheating yourself, and a 20-minute diagnostic. Your Stream Report arrives Friday."
+    },
+    {
+      "number": 3,
+      "title": "Choose your stream, build your website",
+      "unlock_date": "2027-05-03 00:00:00",
+      "summary": "Lock your stream (you can switch until week 6). Build and publish a personal website with AI as your pair."
+    },
+    {
+      "number": 4,
+      "title": "Python with an AI pair-programmer",
+      "unlock_date": "2027-05-10 00:00:00",
+      "summary": "Read code before you run it. Debug with AI. Ship a small working script."
+    },
+    {
+      "number": 5,
+      "title": "Project sprint",
+      "unlock_date": "2027-05-17 00:00:00",
+      "summary": "Pick your project from the menu. Scope it, build version 1. Mid-course readiness test."
+    },
+    {
+      "number": 6,
+      "title": "AI and the career you are choosing",
+      "unlock_date": "2027-05-24 00:00:00",
+      "summary": "What changes for doctors, engineers, CAs, lawyers, designers. Stream check-in and final report."
+    },
+    {
+      "number": 7,
+      "title": "When not to trust AI",
+      "unlock_date": "2027-05-31 00:00:00",
+      "summary": "Deepfakes, bias, privacy, honesty. How to verify. Finish the project and record your demo."
+    },
+    {
+      "number": 8,
+      "title": "Showcase and your Class 11 plan",
+      "unlock_date": "2027-06-07 00:00:00",
+      "summary": "Polish the portfolio, get your certificate, and leave with a readiness score and a 4-week plan."
+    }
+  ],
+  "lessons": [
+    {
+      "week": 1,
+      "track": "stream",
+      "order": 1,
+      "title": "Which way do you lean? 16 cards, no wrong answers",
+      "minutes": 15,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>Most students pick a stream the way they pick a cricket team: because everyone around them did.</b> Then they spend Class 11 wondering why it feels wrong.</p>\n<p>This week and next, you will try real Class 11 work from all four streams. But first, a quick read of your instincts. It takes five minutes and feeds your Stream Report at the end of week 2.</p></div>\n\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Sixteen cards. Each one is a sentence about you. Tap <b>That's me</b> or <b>Not me</b>. Go fast; your first instinct is the honest one.</p>\n<p>[[widget:cards]]</p></div>\n\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>The four bars are the four streams: <b>PCM</b> (physics, chemistry, maths: engineering, architecture, data), <b>PCB</b> (biology: medicine, research, life sciences), <b>Commerce</b> (accounts, business, economics: CA, finance, management) and <b>Humanities</b> (history, political science, psychology, languages: law, civil services, writing, design).</p>\n<p>Your bars show where your interests leaned <em>today</em>. Interest is one input. Over the next ten days you will add the other three: how the taster lessons feel, a diagnostic test, and your own reflections. The report at the end of week 2 puts all four together.</p></div>\n\n<div class=\"step\"><span class=\"pill\">4 · Do it</span>\n<p>Nothing to grade here. Three honest questions below, saved for your mentor.</p></div>\n\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Open ChatGPT, Gemini or Claude and ask: <em>\"Which stream should I pick after Class 10?\"</em> Notice what it does: it asks you questions back, or it gives a generic answer. It cannot know you. Neither can this card deck alone. That is why the report uses four inputs and a person reads it before it reaches you.</p></div>",
+      "questions": [
+        {
+          "q": "If you had a free Saturday and no phone, which would you most likely do?",
+          "options": [
+            "Fix, build or take apart something",
+            "Watch or read about nature, bodies, medicine",
+            "Start a small money-making plan",
+            "Write, draw, debate or read a story"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcm",
+            "pcb",
+            "commerce",
+            "humanities"
+          ]
+        },
+        {
+          "q": "Which of these do your parents expect, honestly?",
+          "options": [
+            "Engineering",
+            "Medicine",
+            "Business or commerce",
+            "They are open"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcm",
+            "pcb",
+            "commerce",
+            "none"
+          ]
+        },
+        {
+          "q": "And which would you pick if nobody else had a say?",
+          "options": [
+            "PCM",
+            "PCB",
+            "Commerce",
+            "Humanities"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcm",
+            "pcb",
+            "commerce",
+            "humanities"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "track": "stream",
+      "order": 2,
+      "title": "Why does double the speed give four times the height?",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>A cricketer throws a ball straight up at 15 m/s. It reaches about 11 metres. Her friend throws at 30 m/s, exactly double.</b> How high does his go? Most people say 22 m. The real answer is 45 m. Not double. Four times.</p>\n<p>Why? Don't read ahead. Find out below by throwing balls yourself.</p></div>\n\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Pick a speed, <b>type your guess for the height first</b>, then throw. Do it at least three times with very different speeds. Wrong guesses are the whole point; that's how your brain notices the pattern.</p>\n<p>[[widget:ball-throw]]</p></div>\n\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Watch the four scenes. Abhi narrates if Listen is on.</p>\n<p>[[widget:explainer:kinematics]]</p>\n<p>What you just found has a name. When something is thrown straight up with speed <em>u</em> and gravity pulls it down at <em>g</em> (about 10 m/s² on Earth):</p>\n<div class=\"formula\">height = u² ÷ 2g &nbsp;&nbsp;·&nbsp;&nbsp; time in the air = 2u ÷ g</div>\n<p>Check it against your table: 20 m/s gives 400 ÷ 20 = 20 m and 4 s. The <em>u²</em> is why doubling the speed quadruples the height. That's the only new thing in Class 11 kinematics: in Class 10 you plugged into formulas; in Class 11 you're expected to know <em>why</em> the formula has that shape. You now do.</p>\n<p class=\"muted small\">Where it comes from, if you're curious: at the top the ball's speed is zero. Using v² = u² + 2as with v = 0 and a = −g gives s = u²/2g. Same equation you had in Class 10, just used with a sign.</p></div>\n\n<div class=\"step\"><span class=\"pill\">4 · Do it</span>\n<p>Four questions below. Use the hints. Every one is a thing you just saw happen.</p></div>\n\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Open ChatGPT, Gemini or Claude and ask: <em>\"If I throw a ball up at 30 m/s, how high does it go? Explain like I'm 15.\"</em></p>\n<p>Now check it against your table and the formula. Did it get 45 m? Did it explain the square? Did it say anything you can prove wrong with your own throws? Write one line about it in your diary at the end of this week. This is the real skill: using AI and knowing when you're the one who's right.</p></div>",
+      "questions": [
+        {
+          "q": "You throw at 10 m/s. Your friend throws at 20 m/s. His ball goes how many times higher than yours?",
+          "options": [
+            "Same",
+            "2×",
+            "4×",
+            "8×"
+          ],
+          "answer": 2,
+          "hint": "Look at your table. Height goes with the square of the speed.",
+          "explain": "Height ∝ u². Double the speed, 4× the height: 5 m vs 20 m."
+        },
+        {
+          "q": "A stone is thrown straight up at 30 m/s (g = 10). Maximum height?",
+          "options": [
+            "30 m",
+            "45 m",
+            "60 m",
+            "90 m"
+          ],
+          "answer": 1,
+          "hint": "u² ÷ 2g.",
+          "explain": "900 ÷ 20 = 45 m. That's the cricketer's friend from the hook."
+        },
+        {
+          "q": "Same stone. How long until it's back in the hand?",
+          "options": [
+            "3 s",
+            "4.5 s",
+            "6 s",
+            "9 s"
+          ],
+          "answer": 2,
+          "hint": "Time in the air = 2u ÷ g. Up and down take equal time.",
+          "explain": "2 × 30 ÷ 10 = 6 s: 3 s up, 3 s down."
+        },
+        {
+          "q": "At the very top of its flight, the ball's velocity and acceleration are...",
+          "options": [
+            "both zero",
+            "velocity zero, acceleration g downward",
+            "velocity g, acceleration zero",
+            "both at their maximum"
+          ],
+          "answer": 1,
+          "hint": "Watch the sim: the ball stops for an instant, but gravity never switches off.",
+          "explain": "Velocity is momentarily zero; acceleration stays 10 m/s² downward the whole time. That's why it comes back down."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcm",
+            "pcm",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "track": "ai",
+      "order": 1,
+      "title": "What an AI model actually does (it is smaller than you think)",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>ChatGPT does not know anything.</b> It has never read a fact and stored it. It does exactly one thing, billions of times a second, and that one thing is enough to write essays, code, and sometimes confident nonsense.</p>\n<p>The one thing: <em>guess the next word</em>. Prove it to yourself below.</p></div>\n\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>This toy is a language model that has read only thirty sentences. Type the start of a sentence and watch what it thinks comes next. Then let it write.</p>\n<p>[[widget:nextword]]</p>\n<p>Notice: it never \"understands\". It counts what usually follows what. Scale that up from thirty sentences to most of the internet, from counting to billions of tuned numbers, and you have the thing on your phone.</p></div>\n\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Four steps. That is the whole machine.</p>\n<p>[[widget:explainer:llm]]</p>\n<p>So a language model is a <b>next-token predictor</b>. Text becomes tokens, tokens become numbers, the model predicts the most likely next token, and repeats. It has no database and no fact-checker inside. When it is right, it is because the likely continuation happened to be true. When it is wrong, it sounds exactly as confident. That is called a <b>hallucination</b>.</p>\n<p class=\"muted small\">Why this matters for Class 11: used well, a model is a tireless explainer and practice partner. Used blindly, it hands you wrong answers in perfect English.</p></div>\n\n<div class=\"step\"><span class=\"pill\">4 · Do it</span>\n<p>Three quick questions; every one is something you just saw.</p></div>\n\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Ask any AI: <em>\"Explain how you work, in three sentences, for a 15-year-old.\"</em> Compare it with the four steps above. Did it mention predicting the next token? Did it claim to \"know\" things? Write one line in your diary this week about what it got right and what it fudged.</p></div>",
+      "questions": [
+        {
+          "q": "What does a language model fundamentally do?",
+          "options": [
+            "Searches the internet for answers",
+            "Predicts the next token given the text so far",
+            "Stores every fact in a database",
+            "Runs a calculator"
+          ],
+          "answer": 1,
+          "hint": "Think about step 3 of the explainer.",
+          "explain": "It predicts the next token, repeatedly. Everything else is built on that."
+        },
+        {
+          "q": "Why can a model state something false with total confidence?",
+          "options": [
+            "It is lying on purpose",
+            "It produces likely-sounding text, not verified facts",
+            "Its internet connection failed",
+            "It was trained only on fiction"
+          ],
+          "answer": 1,
+          "hint": "Fluent is not the same as true.",
+          "explain": "It generates the most probable continuation, which can be wrong. Always verify facts."
+        },
+        {
+          "q": "In the toy, after 'chennai is famous for its', why did 'filter' come first?",
+          "options": [
+            "Filter coffee is objectively the best",
+            "That pair of words appeared most often in its 30 sentences",
+            "It looked up Chennai online",
+            "Random chance"
+          ],
+          "answer": 1,
+          "hint": "It counts.",
+          "explain": "The toy counts which word followed which. 'filter' followed 'its' most often in its tiny corpus. Big models do the same with far more data and far more numbers."
+        },
+        {
+          "q": "A 'token' is closest to...",
+          "options": [
+            "A whole paragraph",
+            "A chunk of a word or a short word",
+            "A pixel",
+            "A web page"
+          ],
+          "answer": 1,
+          "hint": "Smaller than a sentence.",
+          "explain": "Tokens are word pieces; 'unbelievable' might be 3 tokens."
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "track": "ai",
+      "order": 2,
+      "title": "Catch the AI out: six lines, three are wrong",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>An AI wrote six confident sentences about India, physics and cricket. Three are false.</b> They all sound equally sure. Can you tell which?</p></div>\n\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Mark each line True, False, or Can't tell. \"Can't tell\" is a legitimate answer; it is what a careful person says before checking.</p>\n<p>[[widget:spot]]</p></div>\n\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>What you just practised is called <b>verification</b>, and it is the single most valuable AI skill for the next ten years. The rule is simple: <em>anything you have not checked yourself is a claim, not a fact</em>, no matter how fluent it sounds. Specific numbers, names and dates are the most dangerous, because they look like knowledge.</p>\n<p>How to check, in order of effort: does it match something you already know for sure; does a second source (textbook, teacher, a reliable site) say the same; can you test it yourself, like you did with the ball throw.</p></div>\n\n<div class=\"step\"><span class=\"pill\">4 · Do it</span>\n<p>Your AI-use diary starts now. This week's three experiments, then write three short paragraphs and submit them as your Friday checkpoint.</p>\n<ol>\n<li>Ask an AI to explain the ball-throw lesson a different way. Was anything wrong? How did you check?</li>\n<li>Ask it something you already know from Class 10. Did it get it right?</li>\n<li>Ask it a fact about your own school or town. Check it. Was it correct?</li>\n</ol>\n<p>Submit on the <a href=\"#project\">Friday checkpoint</a> page. Two questions below just so this lesson counts as done.</p></div>\n\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Ask the AI: <em>\"Are you sure?\"</em> after one of its answers. Watch it either defend the answer or suddenly change it. Both tell you something: it has no inner certainty, only text that sounds certain.</p></div>",
+      "questions": [
+        {
+          "q": "An AI gives you a very specific date for an event you have never heard of. The right first move is:",
+          "options": [
+            "Trust it, specific means accurate",
+            "Treat it as a claim and check a second source",
+            "Ask the AI if it is sure, and trust that",
+            "Ignore it"
+          ],
+          "answer": 1,
+          "hint": "Specific is not the same as true.",
+          "explain": "Specificity is what hallucinations look like. Check a second source."
+        },
+        {
+          "q": "Which is the strongest way to verify a physics claim?",
+          "options": [
+            "Ask the same AI again",
+            "Test it yourself, like the ball throw",
+            "Check if it sounds confident",
+            "Search for the same sentence online"
+          ],
+          "answer": 1,
+          "hint": "You did this in the first lesson.",
+          "explain": "Testing beats trusting. A second reliable source is next best."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "stream",
+      "order": 1,
+      "title": "Why can't a cell be the size of a football?",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>An ostrich egg is one cell. So why isn't an elephant made of a few hundred giant cells instead of 30 trillion tiny ones?</b> Something stops cells from growing past a point, and it is not DNA. It is geometry.</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>The cube is a cell. Food and oxygen come in through its surface; every bit of the inside needs feeding. <b>Guess first:</b> at what side length does the centre start to starve? Lock your guess, then drag the slider.</p>\n<p>[[widget:cube-cell]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Surface area grows with the <b>square</b> of the size; volume grows with the <b>cube</b>. So as a cell grows, each unit of inside gets less and less surface to breathe through. Biologists call it the <b>surface-area-to-volume ratio</b>, and it is why cells stay microscopic, why a growing cell <b>divides</b> rather than enlarging, why your lungs are folded into 300 million tiny sacs, and why an elephant has small ears for its size (heat leaves through surface).</p>\n<p class=\"muted small\">The ostrich egg cheats: almost all of it is stored food (yolk), not living, working cytoplasm. The living part is a tiny disc on top.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Four questions. Every one is something you just saw.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Ask an AI: <em>\"Why are cells small?\"</em> Does it mention surface-area-to-volume? Does it give a number for the limit? Check any number it gives against the slider: the widget uses a diffusion depth of one unit; real cells vary. Write one line in your diary.</p></div>",
+      "questions": [
+        {
+          "q": "A cell doubles its side length. Its surface area becomes…",
+          "options": [
+            "2×",
+            "4×",
+            "8×",
+            "same"
+          ],
+          "answer": 1,
+          "hint": "Surface goes with the square.",
+          "explain": "Area scales with side²: 2² = 4×."
+        },
+        {
+          "q": "…and its volume becomes",
+          "options": [
+            "2×",
+            "4×",
+            "8×",
+            "same"
+          ],
+          "answer": 2,
+          "hint": "Volume goes with the cube.",
+          "explain": "Volume scales with side³: 2³ = 8×. Inside grew faster than the surface that feeds it."
+        },
+        {
+          "q": "Which part of a big cell is in trouble first?",
+          "options": [
+            "The surface",
+            "The centre",
+            "The nucleus only",
+            "None of it"
+          ],
+          "answer": 1,
+          "hint": "Watch where the dark patch appeared.",
+          "explain": "The centre is furthest from the surface where food enters."
+        },
+        {
+          "q": "Why do lungs have 300 million tiny air sacs instead of two big bags?",
+          "options": [
+            "To hold more air",
+            "To get more surface for the same volume",
+            "To make breathing slower",
+            "Random evolution"
+          ],
+          "answer": 1,
+          "hint": "Same idea as the cell, in reverse.",
+          "explain": "Many small sacs give an enormous surface area (about a tennis court) in a small volume."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcb",
+            "pcb",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "stream",
+      "order": 2,
+      "title": "How many atoms in a spoon of sugar?",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>A spoon of sugar weighs about 4 grams. A spoon of water weighs about 4 grams. One of them has nineteen times more molecules than the other.</b> Which, and why?</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Three piles on three balances. Set the grams however you like. <b>Before counting, say which pile has the most particles.</b></p>\n<p>[[widget:mole-scale]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Chemists count particles in <b>moles</b> the way bakers count eggs in dozens, except a mole is 6.022 × 10²³. The trick that makes it useful: <b>one mole of any substance weighs its molar mass in grams</b>: 12 g of carbon, 18 g of water, 342 g of sugar. So the heavier each molecule is, the fewer you get per gram.</p>\n<div class=\"formula\">moles = mass ÷ molar mass &nbsp;&nbsp;·&nbsp;&nbsp; particles = moles × 6.022 × 10²³</div>\n<p>Your spoon of sugar (4 g ÷ 342) is 0.012 mol; the spoon of water (4 g ÷ 18) is 0.22 mol. Nineteen times more water molecules. This one idea runs through the whole of Class 11 chemistry, and most students who struggle with chemistry struggle here.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Four questions; use the formula.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Ask an AI: <em>\"How many molecules are in 4 g of sugar?\"</em> It should say about 7 × 10²¹. If it says anything else, you now know enough to argue. Diary: did it show its working?</p></div>",
+      "questions": [
+        {
+          "q": "How many moles in 36 g of water (molar mass 18)?",
+          "options": [
+            "0.5",
+            "1",
+            "2",
+            "18"
+          ],
+          "answer": 2,
+          "hint": "mass ÷ molar mass.",
+          "explain": "36 ÷ 18 = 2 moles."
+        },
+        {
+          "q": "Which contains more particles: 10 g of carbon (12) or 10 g of sugar (342)?",
+          "options": [
+            "Carbon",
+            "Sugar",
+            "Same",
+            "Cannot tell"
+          ],
+          "answer": 0,
+          "hint": "Lighter particles → more per gram.",
+          "explain": "10/12 = 0.83 mol of carbon vs 10/342 = 0.03 mol of sugar."
+        },
+        {
+          "q": "One mole of water weighs 18 g. One mole of water contains…",
+          "options": [
+            "18 molecules",
+            "18 × 10²³ molecules",
+            "6.022 × 10²³ molecules",
+            "It depends on temperature"
+          ],
+          "answer": 2,
+          "hint": "A mole is always the same count.",
+          "explain": "A mole is a count: 6.022 × 10²³, whatever the substance."
+        },
+        {
+          "q": "Why do chemists bother with moles instead of just grams?",
+          "options": [
+            "Grams are hard to measure",
+            "Reactions happen particle to particle, so you must count, not weigh",
+            "Moles are smaller numbers",
+            "Tradition"
+          ],
+          "answer": 1,
+          "hint": "Think about why a recipe counts eggs.",
+          "explain": "Two hydrogen molecules react with one oxygen molecule; the ratio is in particles, not grams. Moles turn grams into counts."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcm",
+            "pcb",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "stream",
+      "order": 3,
+      "title": "Run a tea stall for a week",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>A tea stall sells 100 cups a day at ₹10. Costs ₹4 a cup to make. Rent is ₹200 a day. The owner says he makes ₹600 a day. His wife says ₹400. His accountant says it depends on how many cups got thrown away.</b> Who is right?</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>You run the stall for seven days. Each morning you set the price and decide how many cups to make. People buy fewer when it's expensive; unsold tea is wasted; rent is due regardless. <b>Predict day 1's profit before you open.</b></p>\n<p>[[widget:tea-stall]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>You just did Class 11 Accountancy and Economics at the same time. The ledger that filled itself is a <b>cash book</b>. <b>Revenue − costs = profit</b>. Costs come in two kinds: <b>fixed</b> (rent: paid whether you sell one cup or two hundred) and <b>variable</b> (₹4 per cup made). The day you stop losing money is <b>break-even</b>:</p>\n<div class=\"formula\">break-even cups = fixed cost ÷ (price − variable cost per cup)</div>\n<p>And the fewer-people-at-higher-price curve you fought all week is the <b>law of demand</b>, the first page of economics. Commerce is not \"business studies theory\"; it is this game, with bigger numbers and other people's money.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Four questions from your own week.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Give an AI your week's ledger (copy the table) and ask: <em>\"What price should I charge next week and why?\"</em> Does it reason from your numbers or give generic advice? Diary: one line.</p></div>",
+      "questions": [
+        {
+          "q": "Rent ₹200, cups cost ₹4 to make, price ₹10. Cups to sell just to break even?",
+          "options": [
+            "20",
+            "34",
+            "50",
+            "200"
+          ],
+          "answer": 1,
+          "hint": "200 ÷ (10 − 4).",
+          "explain": "200 ÷ 6 = 33.3, so 34 cups before the first rupee of profit."
+        },
+        {
+          "q": "You made 150 cups and sold 100 at ₹10. Profit?",
+          "options": [
+            "₹600",
+            "₹400",
+            "₹200",
+            "₹0"
+          ],
+          "answer": 2,
+          "hint": "Costs include the cups you threw away and the rent.",
+          "explain": "Revenue 1,000 − (150 × 4 = 600) − 200 rent = ₹200. The wife and the owner both forgot something."
+        },
+        {
+          "q": "Which is a fixed cost?",
+          "options": [
+            "Milk per cup",
+            "Sugar per cup",
+            "Stall rent",
+            "Paper cups"
+          ],
+          "answer": 2,
+          "hint": "Paid even on a day with zero customers.",
+          "explain": "Rent doesn't change with cups sold; the others are variable."
+        },
+        {
+          "q": "You raise the price from ₹10 to ₹15. The law of demand says…",
+          "options": [
+            "More people buy",
+            "Fewer people buy",
+            "Same number buy",
+            "Rent goes up"
+          ],
+          "answer": 1,
+          "hint": "What happened in your sim?",
+          "explain": "Higher price, fewer buyers, other things equal. Whether profit rises depends on how many fewer."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "commerce",
+            "commerce",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "stream",
+      "order": 4,
+      "title": "You are the king: three decisions, one empire",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>Three pieces of paper land on your desk. A tax record. A merchant's letter. A court order with your own seal on it. One of them is lying to you.</b> If you believe the wrong one, you lose a province.</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Read each source. <b>Say how much you trust it before you decide.</b> Then decide and live with it. Three rounds.</p>\n<p>[[widget:king]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Every history and politics question in Class 11 starts the same way: <b>where did this claim come from?</b> A <b>primary source</b> was made at the time by someone who was there (the register, the letter, the order). A <b>secondary source</b> is someone later writing about it (your textbook). Primary is not the same as true: the merchant was there, and he lied, because he had something to gain. That is <b>bias</b>. The forgery looked official; a seal is a claim, not a proof. Good historians <b>corroborate</b>: find a second, independent source before believing the first. You sent scouts. That was corroboration.</p>\n<p class=\"muted small\">Humanities is often sold as \"the stream for people who can't do maths\". It is the stream for people who can decide what to believe when the evidence is messy. Law, journalism, civil services and policy are this game, all day.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Four questions.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>An AI is a secondary source with no memory of where it read things. Ask one: <em>\"Who built the Brihadeeswara temple and when?\"</em> Then ask: <em>\"What is your source for that?\"</em> Watch what happens. Diary: one line.</p></div>",
+      "questions": [
+        {
+          "q": "A soldier's diary written during a battle is…",
+          "options": [
+            "A primary source",
+            "A secondary source",
+            "Neither",
+            "Always reliable"
+          ],
+          "answer": 0,
+          "hint": "Made at the time, by someone there.",
+          "explain": "Primary: created at the time by a participant. Reliable is a separate question."
+        },
+        {
+          "q": "Your textbook's chapter on that battle is…",
+          "options": [
+            "A primary source",
+            "A secondary source",
+            "A forgery",
+            "A bias"
+          ],
+          "answer": 1,
+          "hint": "Written later, about the event.",
+          "explain": "Secondary: written afterwards, using primary sources."
+        },
+        {
+          "q": "The merchant's letter was a primary source and still misled you. Why?",
+          "options": [
+            "It was too old",
+            "He had something to gain",
+            "Letters are never reliable",
+            "It wasn't signed"
+          ],
+          "answer": 1,
+          "hint": "Who benefits?",
+          "explain": "Bias: the author's interest shaped the claim. Always ask what the source gains."
+        },
+        {
+          "q": "Before acting on a dramatic claim, a historian would first…",
+          "options": [
+            "Act fast",
+            "Find an independent second source",
+            "Trust the official seal",
+            "Ask the author again"
+          ],
+          "answer": 1,
+          "hint": "What did the scouts do?",
+          "explain": "Corroboration: an independent source that agrees. The seal was not independent; the scouts were."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "humanities",
+            "humanities",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "ai",
+      "order": 1,
+      "title": "Same question, four prompts, four answers",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>Two students ask an AI the exact same physics question. One gets a paragraph written for an engineer. The other gets three clear steps and a cricket example.</b> Same AI, same minute. The difference was eleven words.</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>The question never changes. Switch parts of the prompt on and off and watch the answer. <b>Before you touch anything: which single part will change the answer the most?</b></p>\n<p>[[widget:prompt-builder]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>A good prompt has up to five parts: <b>role</b> (who the AI should be), <b>context</b> (who you are and what you already know), <b>format</b> (how you want it laid out), an <b>example</b> of the shape you want, and <b>constraints</b> (length, no jargon). Context and role do most of the work; the rest is polish.</p>\n<p>And three things no prompt can fix: whether the <b>facts</b> are true (you verify), your own <b>understanding</b> (you still have to think), and <b>judgement</b> about what to do with the answer (yours). Prompting is a skill. It is not a substitute for knowing things.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Four questions.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Take a question from today's taster and write the worst possible prompt (one word) and the best (all five parts). Paste both answers into your diary with one line: what changed?</p></div>",
+      "questions": [
+        {
+          "q": "Which prompt part tells the AI what you already know?",
+          "options": [
+            "Role",
+            "Context",
+            "Format",
+            "Constraint"
+          ],
+          "answer": 1,
+          "hint": "'I know v = u + at but…'",
+          "explain": "Context: who you are and where you are starting from. It changes the answer most."
+        },
+        {
+          "q": "'Answer in 3 numbered steps' is a…",
+          "options": [
+            "Role",
+            "Context",
+            "Format",
+            "Example"
+          ],
+          "answer": 2,
+          "hint": "It's about layout.",
+          "explain": "Format: the shape of the answer."
+        },
+        {
+          "q": "Which of these can a better prompt NOT fix?",
+          "options": [
+            "Too long an answer",
+            "Too technical an answer",
+            "A wrong fact stated confidently",
+            "No example given"
+          ],
+          "answer": 2,
+          "hint": "Think about week 1.",
+          "explain": "A model can be fluent and wrong at any prompt quality. Facts are verified, not prompted."
+        },
+        {
+          "q": "The AI's first answer was correct but useless to you. Best next move?",
+          "options": [
+            "Ask the same thing again",
+            "Add who you are and what you know, then ask again",
+            "Give up",
+            "Copy it anyway"
+          ],
+          "answer": 1,
+          "hint": "The eleven words.",
+          "explain": "Add context and role; the answer re-targets to you."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "ai",
+      "order": 2,
+      "title": "Study with AI without cheating yourself",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>Two friends study the same chapter with the same AI for the same twenty minutes. Next week one scores 9/10 and one scores 4/10.</b> The one who scored 4 felt more confident walking in. What did they each type?</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Pick a way to study the mole with an AI, read the chat, then take a three-question check from memory. Then try a second path and compare your own scores.</p>\n<p>[[widget:quizme]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Reading an answer feels like learning. It mostly isn't. What builds memory is <b>retrieval</b>: dragging the answer out of your own head, getting it slightly wrong, and fixing it. Psychologists have measured this for a century; the name is the <b>testing effect</b>, and it is the single most reliable finding in learning research.</p>\n<p>So the three AI prompts that are always allowed for homework: <b>\"explain it differently\"</b>, <b>\"quiz me, don't tell me\"</b>, <b>\"here is my answer, find the gap\"</b>. The one that quietly steals your marks: <b>\"do it for me.\"</b> You will use the first three for all of Class 11. Your coaching teachers will never know, and your marks will.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Three questions.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Tonight, before you sleep, ask an AI to quiz you on today's taster. Five questions, no peeking. Note your score in the diary. Tomorrow morning, ask for the same five. The gap between the two numbers is what you actually learned.</p></div>",
+      "questions": [
+        {
+          "q": "Which study method builds the most durable memory?",
+          "options": [
+            "Re-reading the notes",
+            "Highlighting",
+            "Being quizzed and recalling",
+            "Watching an explanation twice"
+          ],
+          "answer": 2,
+          "hint": "Retrieval.",
+          "explain": "The testing effect: recall beats re-exposure."
+        },
+        {
+          "q": "Which prompt is 'doing it for you'?",
+          "options": [
+            "Quiz me on this chapter",
+            "Find what's wrong in my explanation",
+            "Solve these 10 problems and give me the answers",
+            "Explain this a different way"
+          ],
+          "answer": 2,
+          "hint": "Who did the thinking?",
+          "explain": "If the AI produces the work and you copy it, nothing was retrieved by you."
+        },
+        {
+          "q": "You get a quiz question wrong with the AI. Best response?",
+          "options": [
+            "Ask for the answer and move on",
+            "Guess again, then read why, then ask for a similar question",
+            "Change topic",
+            "Ask it to be easier"
+          ],
+          "answer": 1,
+          "hint": "Effortful, then checked, then repeated.",
+          "explain": "Try, fix, repeat on a fresh item: that is how the memory forms."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "track": "academic",
+      "order": 1,
+      "title": "Diagnostic: your two likely streams",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Instructions</span>\n<p class=\"lead\"><b>Twenty questions, Class 10 level, in the two streams your cards leaned towards. Twenty minutes. No hints, no AI, no going back.</b></p>\n<p>This is not an exam you can fail. It is one of four inputs for your Stream Report, and it tells us where your foundations are solid and where the daily practice should start. Guess if you must; blank counts the same as wrong.</p>\n<p>Start when you are ready: the timer begins when you scroll down.</p></div>",
+      "questions": {
+        "pcm": [
+          {
+            "q": "A concave mirror has focal length 10 cm. An object is placed 20 cm from it. The image forms at…",
+            "options": [
+              "10 cm, virtual",
+              "20 cm, real and same size",
+              "40 cm, magnified",
+              "Infinity"
+            ],
+            "answer": 1,
+            "explain": "At 2f the image is at 2f, real, inverted, same size."
+          },
+          {
+            "q": "A 12 V battery drives current through a 4 Ω resistor. Current?",
+            "options": [
+              "0.33 A",
+              "3 A",
+              "16 A",
+              "48 A"
+            ],
+            "answer": 1,
+            "explain": "I = V/R = 12/4 = 3 A."
+          },
+          {
+            "q": "Roots of x² − 5x + 6 = 0",
+            "options": [
+              "1 and 6",
+              "−2 and −3",
+              "2 and 3",
+              "5 and 6"
+            ],
+            "answer": 2,
+            "explain": "(x−2)(x−3)."
+          },
+          {
+            "q": "sin 30° =",
+            "options": [
+              "0",
+              "1/2",
+              "√3/2",
+              "1"
+            ],
+            "answer": 1,
+            "explain": "Standard value."
+          },
+          {
+            "q": "10th term of 3, 7, 11, …",
+            "options": [
+              "36",
+              "39",
+              "43",
+              "40"
+            ],
+            "answer": 1,
+            "explain": "a + 9d = 3 + 36 = 39."
+          },
+          {
+            "q": "Work done lifting 10 kg by 2 m (g = 10 m/s²)",
+            "options": [
+              "20 J",
+              "100 J",
+              "200 J",
+              "2000 J"
+            ],
+            "answer": 2,
+            "explain": "mgh = 10 × 10 × 2 = 200 J."
+          },
+          {
+            "q": "All sides of a triangle are doubled. Its area becomes…",
+            "options": [
+              "2×",
+              "4×",
+              "8×",
+              "Same"
+            ],
+            "answer": 1,
+            "explain": "Area scales with the square of linear size."
+          },
+          {
+            "q": "72 km/h in m/s",
+            "options": [
+              "7.2",
+              "20",
+              "36",
+              "72"
+            ],
+            "answer": 1,
+            "explain": "72 × 1000/3600 = 20 m/s."
+          },
+          {
+            "q": "Two dice are thrown. Probability the sum is 7?",
+            "options": [
+              "1/12",
+              "1/6",
+              "1/4",
+              "7/36"
+            ],
+            "answer": 1,
+            "explain": "6 of 36 outcomes."
+          },
+          {
+            "q": "Light passing from air into water bends…",
+            "options": [
+              "Away from the normal",
+              "Towards the normal",
+              "Not at all",
+              "Back into air"
+            ],
+            "answer": 1,
+            "explain": "Into a denser medium: towards the normal."
+          }
+        ],
+        "pcb": [
+          {
+            "q": "Products of photosynthesis",
+            "options": [
+              "CO₂ and water",
+              "Glucose and oxygen",
+              "Oxygen and nitrogen",
+              "Starch and CO₂"
+            ],
+            "answer": 1,
+            "explain": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."
+          },
+          {
+            "q": "Photosynthesis happens in the…",
+            "options": [
+              "Mitochondria",
+              "Nucleus",
+              "Chloroplast",
+              "Vacuole"
+            ],
+            "answer": 2,
+            "explain": "Chlorophyll sits in chloroplasts."
+          },
+          {
+            "q": "Chambers in the human heart",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "6"
+            ],
+            "answer": 2,
+            "explain": "Two atria, two ventricles."
+          },
+          {
+            "q": "The enzyme in saliva breaks down…",
+            "options": [
+              "Protein",
+              "Fat",
+              "Starch",
+              "Cellulose"
+            ],
+            "answer": 2,
+            "explain": "Salivary amylase acts on starch."
+          },
+          {
+            "q": "Tt × Tt gives tall : dwarf as",
+            "options": [
+              "1:1",
+              "2:1",
+              "3:1",
+              "1:3"
+            ],
+            "answer": 2,
+            "explain": "TT, Tt, Tt, tt."
+          },
+          {
+            "q": "A solution with pH 3 is…",
+            "options": [
+              "Strongly basic",
+              "Neutral",
+              "Acidic",
+              "Pure water"
+            ],
+            "answer": 2,
+            "explain": "Below 7 is acidic."
+          },
+          {
+            "q": "Balanced equation for water formation",
+            "options": [
+              "H₂ + O₂ → H₂O",
+              "2H₂ + O₂ → 2H₂O",
+              "H₂ + O → H₂O",
+              "2H + O → H₂O"
+            ],
+            "answer": 1,
+            "explain": "Atoms balance: 4 H, 2 O each side."
+          },
+          {
+            "q": "Oxygen is carried in blood mainly by…",
+            "options": [
+              "Plasma",
+              "White cells",
+              "Haemoglobin in red cells",
+              "Platelets"
+            ],
+            "answer": 2,
+            "explain": "Haemoglobin binds oxygen."
+          },
+          {
+            "q": "Insulin is made by the…",
+            "options": [
+              "Liver",
+              "Pancreas",
+              "Kidney",
+              "Thyroid"
+            ],
+            "answer": 1,
+            "explain": "Islets of Langerhans in the pancreas."
+          },
+          {
+            "q": "Rusting of iron needs…",
+            "options": [
+              "Only oxygen",
+              "Only water",
+              "Oxygen and water",
+              "Heat only"
+            ],
+            "answer": 2,
+            "explain": "Both; it is oxidation in the presence of moisture."
+          }
+        ],
+        "commerce": [
+          {
+            "q": "Simple interest on ₹1,000 at 10% for 2 years",
+            "options": [
+              "₹100",
+              "₹200",
+              "₹210",
+              "₹1,200"
+            ],
+            "answer": 1,
+            "explain": "PRT/100 = 200."
+          },
+          {
+            "q": "Compound interest on ₹1,000 at 10% for 2 years",
+            "options": [
+              "₹200",
+              "₹210",
+              "₹1,210",
+              "₹100"
+            ],
+            "answer": 1,
+            "explain": "1,210 − 1,000 = 210."
+          },
+          {
+            "q": "A price rises 20% then falls 20%. Net change?",
+            "options": [
+              "0%",
+              "−4%",
+              "+4%",
+              "−20%"
+            ],
+            "answer": 1,
+            "explain": "1.2 × 0.8 = 0.96."
+          },
+          {
+            "q": "Cost price ₹400, selling price ₹500. Profit %?",
+            "options": [
+              "20%",
+              "25%",
+              "100%",
+              "125%"
+            ],
+            "answer": 1,
+            "explain": "100/400 = 25%."
+          },
+          {
+            "q": "Mean of 2, 4, 6, 8, 10",
+            "options": [
+              "5",
+              "6",
+              "7",
+              "30"
+            ],
+            "answer": 1,
+            "explain": "30/5 = 6."
+          },
+          {
+            "q": "GST is a…",
+            "options": [
+              "Direct tax on income",
+              "Indirect tax on goods and services",
+              "Tax on property",
+              "Fine"
+            ],
+            "answer": 1,
+            "explain": "Collected at sale, paid by the buyer."
+          },
+          {
+            "q": "When the price of a product falls, demand usually…",
+            "options": [
+              "Falls",
+              "Rises",
+              "Stays the same",
+              "Becomes zero"
+            ],
+            "answer": 1,
+            "explain": "Law of demand."
+          },
+          {
+            "q": "Which is an asset for a shop?",
+            "options": [
+              "A loan taken",
+              "Cash in the till",
+              "Rent owed",
+              "Salaries due"
+            ],
+            "answer": 1,
+            "explain": "Assets are what you own; the others are liabilities."
+          },
+          {
+            "q": "Divide ₹600 in the ratio 2:3",
+            "options": [
+              "₹200, ₹400",
+              "₹240, ₹360",
+              "₹300, ₹300",
+              "₹150, ₹450"
+            ],
+            "answer": 1,
+            "explain": "5 parts of ₹120."
+          },
+          {
+            "q": "Software services belong to which sector?",
+            "options": [
+              "Primary",
+              "Secondary",
+              "Tertiary",
+              "None"
+            ],
+            "answer": 2,
+            "explain": "Services are tertiary."
+          }
+        ],
+        "humanities": [
+          {
+            "q": "The Constitution of India was adopted on…",
+            "options": [
+              "15 Aug 1947",
+              "26 Jan 1950",
+              "26 Nov 1949",
+              "2 Oct 1948"
+            ],
+            "answer": 2,
+            "explain": "Adopted 26 Nov 1949, in force 26 Jan 1950."
+          },
+          {
+            "q": "Which is a primary source?",
+            "options": [
+              "A textbook chapter",
+              "A documentary",
+              "A letter written at the time",
+              "A Wikipedia article"
+            ],
+            "answer": 2,
+            "explain": "Made at the time by a participant."
+          },
+          {
+            "q": "Which is a Fundamental Right?",
+            "options": [
+              "Right to equality",
+              "Right to a job",
+              "Right to free electricity",
+              "Right to vote at 16"
+            ],
+            "answer": 0,
+            "explain": "Articles 14–18."
+          },
+          {
+            "q": "Federalism means…",
+            "options": [
+              "One government for all",
+              "Power shared between central and state governments",
+              "Rule by the army",
+              "No elections"
+            ],
+            "answer": 1,
+            "explain": "Division of powers between levels of government."
+          },
+          {
+            "q": "\"Rains failed for the third year; granaries were empty; the tax collectors came anyway.\" The most reasonable inference is…",
+            "options": [
+              "People were rich",
+              "A famine and hardship followed",
+              "Taxes were abolished",
+              "The rains were normal"
+            ],
+            "answer": 1,
+            "explain": "Inference from evidence in the passage."
+          },
+          {
+            "q": "The Non-Cooperation Movement (1920) was led by…",
+            "options": [
+              "Bhagat Singh",
+              "Subhas Bose",
+              "Gandhi",
+              "Nehru"
+            ],
+            "answer": 2,
+            "explain": "Launched by Gandhi in 1920."
+          },
+          {
+            "q": "Which line passes through India?",
+            "options": [
+              "Equator",
+              "Tropic of Cancer",
+              "Tropic of Capricorn",
+              "Arctic Circle"
+            ],
+            "answer": 1,
+            "explain": "Through 8 states."
+          },
+          {
+            "q": "An essential feature of democracy",
+            "options": [
+              "A king",
+              "Free and fair elections",
+              "One party only",
+              "No newspapers"
+            ],
+            "answer": 1,
+            "explain": "Rulers chosen by the people."
+          },
+          {
+            "q": "A newspaper owned by a political party reports on that party's rally. Its report is…",
+            "options": [
+              "Automatically false",
+              "Likely biased; needs corroboration",
+              "Fully reliable",
+              "Not a source"
+            ],
+            "answer": 1,
+            "explain": "Interest shapes the account; cross-check."
+          },
+          {
+            "q": "The Industrial Revolution led most directly to…",
+            "options": [
+              "Fewer cities",
+              "Growth of cities",
+              "End of trade",
+              "Fewer factories"
+            ],
+            "answer": 1,
+            "explain": "Factory work pulled people into towns."
+          }
+        ]
+      },
+      "test": {
+        "minutes": 20
+      }
+    }
+  ],
+  "practice_sets": [
+    {
+      "week": 1,
+      "stream": "pcm",
+      "day": 1,
+      "title": "Kinematics warm-up",
+      "difficulty": 1,
+      "questions": [
+        {
+          "q": "A body starts from rest and accelerates at 2 m/s² for 4 s. Final velocity?",
+          "options": [
+            "4 m/s",
+            "6 m/s",
+            "8 m/s",
+            "16 m/s"
+          ],
+          "answer": 2,
+          "explain": "v = u + at = 0 + 2 × 4 = 8 m/s."
+        },
+        {
+          "q": "Distance covered in that time?",
+          "options": [
+            "8 m",
+            "16 m",
+            "32 m",
+            "64 m"
+          ],
+          "answer": 1,
+          "explain": "s = ut + ½at² = 0 + ½ × 2 × 16 = 16 m."
+        },
+        {
+          "q": "A train slows from 30 m/s to 10 m/s over 100 m. Deceleration?",
+          "options": [
+            "2 m/s²",
+            "4 m/s²",
+            "8 m/s²",
+            "10 m/s²"
+          ],
+          "answer": 1,
+          "explain": "v² = u² + 2as: 100 = 900 + 200a, a = −4 m/s²."
+        },
+        {
+          "q": "The slope of a velocity–time graph gives...",
+          "options": [
+            "Distance",
+            "Displacement",
+            "Acceleration",
+            "Speed"
+          ],
+          "answer": 2,
+          "explain": "Slope of v–t is acceleration; area under it is displacement."
+        },
+        {
+          "q": "The area under a velocity–time graph gives...",
+          "options": [
+            "Acceleration",
+            "Displacement",
+            "Jerk",
+            "Force"
+          ],
+          "answer": 1,
+          "explain": "Area under v–t = displacement."
+        }
+      ]
+    }
+  ]
+}

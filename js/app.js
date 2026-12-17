@@ -48,6 +48,7 @@ async function renderLogin(msg = '') {
 }
 
 /* ---------- question rendering & grading ---------- */
+let TEST_MODE = false;
 function renderQuestions(questions, existing) {
   if (!questions || !questions.length) return '';
   return questions.map((qq, i) => {
@@ -55,7 +56,7 @@ function renderQuestions(questions, existing) {
     const graded = existing !== undefined && qq.type !== 'profile';
     return `<div class="q" data-i="${i}">
       <div class="qt">${i + 1}. ${esc(qq.q)}</div>
-      ${qq.hint && !graded ? `<div class="hint" onclick="this.textContent='Hint: ${esc(qq.hint).replace(/'/g, '&#39;')}'">Show hint</div>` : ''}
+      ${qq.hint && !graded && !TEST_MODE ? `<div class="hint" onclick="this.textContent='Hint: ${esc(qq.hint).replace(/'/g, '&#39;')}'">Show hint</div>` : ''}
       ${qq.options.map((o, j) => {
         let cls = '';
         if (graded) { if (j === qq.answer) cls = 'correct'; else if (prev === j) cls = 'wrong'; }
@@ -135,9 +136,10 @@ window.Speech = Speech;
 window.addEventListener('hashchange', () => { Speech.stop(); if (window.Stickman) Stickman.remove(); });
 
 /* ---------- student ---------- */
-async function renderHome(user) {
+async function renderHome(user, weekNo) {
   const ws = await weeks();
-  const cw = await currentWeek(user);
+  let cw = await currentWeek(user);
+  if (weekNo) { const w = ws.find(x => x.number === Number(weekNo)); if (w && unlocked(w, user)) cw = w; }
   const [attempts, pAttempts, subs] = await Promise.all([
     PB.all('attempts', { filter: `user = "${user.id}"`, fields: 'lesson,score,total' }),
     PB.all('practice_attempts', { filter: `user = "${user.id}"`, fields: 'set,score,total,created' }),
@@ -174,7 +176,7 @@ async function renderHome(user) {
       </div>` : `<div class="card"><p>Your first week unlocks on ${fmtDate(ws[0]?.unlock_date)}. Until then, the parent and student guide is in your WhatsApp group.</p></div>`}
       <div class="card">
         <h3>All weeks</h3>
-        <ul class="list">${ws.map(w => `<li><div><b>Week ${w.number}</b> · ${esc(w.title)}</div>${unlocked(w, user) ? '<span class="pill ok">Open</span>' : `<span class="pill locked">${fmtDate(w.unlock_date)}</span>`}</li>`).join('')}</ul>
+        <ul class="list">${ws.map(w => `<li><div><b>Week ${w.number}</b> · ${esc(w.title)}</div>${unlocked(w, user) ? `<a class="btn ${cw && cw.id === w.id ? 'primary' : 'secondary'}" style="padding:6px 12px" href="#week/${w.number}">${cw && cw.id === w.id ? 'Viewing' : 'Open'}</a>` : `<span class="pill locked">${fmtDate(w.unlock_date)}</span>`}</li>`).join('')}</ul>
       </div>
     </div>
     <aside class="dash-side">
@@ -189,19 +191,34 @@ async function renderHome(user) {
 }
 
 async function contentFile() {
-  if (!cache.content) cache.content = fetch('content/week1.json?v=' + (document.querySelector('script[src*="app.js"]')?.src.split('v=')[1] || Date.now())).then(r => r.json()).catch(() => null);
+  if (!cache.content) cache.content = fetch('content/lessons.json?v=' + (document.querySelector('script[src*="app.js"]')?.src.split('v=')[1] || Date.now())).then(r => r.json()).catch(() => null);
   return cache.content;
 }
 async function renderLesson(user, id) {
   const l = await PB.getOne('lessons', id, 'week');
   const cf = await contentFile();
   const fresh = cf && cf.lessons.find(x => x.week === l.expand?.week?.number && x.track === l.track && x.order === l.order);
-  if (fresh) Object.assign(l, { title: fresh.title, body: fresh.body, questions: fresh.questions, minutes: fresh.minutes, video_url: fresh.video_url });
+  if (fresh) Object.assign(l, { title: fresh.title, body: fresh.body, questions: fresh.questions, minutes: fresh.minutes, video_url: fresh.video_url, test: fresh.test || null });
   const existing = await PB.first('attempts', { filter: `user = "${user.id}" && lesson = "${id}"` });
-  if (existing && existing.answers && !Array.isArray(existing.answers)) existing.answers = existing.answers.answers || [];
-  const qs = l.questions || [];
+  if (existing && existing.answers && !Array.isArray(existing.answers)) { existing.meta = existing.answers.meta || (existing.answers.tally ? { tally: existing.answers.tally } : null); existing.answers = existing.answers.answers || []; }
+  let qs = l.questions || [];
+  let testMeta = null;
+  if (l.test && qs && !Array.isArray(qs)) {
+    // diagnostic: pick the two streams the card deck leaned to
+    let streams = ['pcm', 'commerce'];
+    try {
+      const deckLesson = await PB.first('lessons', { filter: `track = "stream" && order = 1`, expand: 'week' });
+      const deck = deckLesson ? await PB.first('attempts', { filter: `user = "${user.id}" && lesson = "${deckLesson.id}"` }) : null;
+      let t = deck && deck.answers && deck.answers.tally; if (t && t.tally) t = t.tally; if (t) streams = Object.entries(t).sort((x, y) => y[1] - x[1]).slice(0, 2).map(e => e[0]);
+      if (existing && existing.meta && existing.meta.streams) streams = existing.meta.streams;
+    } catch {}
+    testMeta = { streams, minutes: l.test.minutes || 20 };
+    qs = streams.flatMap(s => (qs[s] || []).map(q => ({ ...q, stream: s })));
+  }
   const body = (l.body || '').replace(/<p>\s*\[\[widget:([a-z0-9-]+)(?::([a-z0-9-]+))?\]\]\s*<\/p>|\[\[widget:([a-z0-9-]+)(?::([a-z0-9-]+))?\]\]/g, (m, x, xa, y, ya) => `<div data-widget="${x || y}" data-arg="${xa || ya || ''}"></div>`);
-  const stepNames = ['Hook', 'Play', 'Name it', 'Do it', 'AI twist'];
+  TEST_MODE = !!testMeta;
+  const perStream = (ans) => { const r = {}; qs.forEach((q, i) => { if (!q.stream) return; r[q.stream] = r[q.stream] || { s: 0, t: 0 }; r[q.stream].t++; if (ans[i] === q.answer) r[q.stream].s++; }); return r; };
+  const stepNames = testMeta ? ['Instructions', 'Test'] : ['Hook', 'Play', 'Name it', 'Do it', 'AI twist'];
   const trackName = { stream: 'Stream taster', ai: 'AI', academic: 'Class 11' }[l.track];
   view.classList.add('wide');
   view.innerHTML = `
@@ -223,9 +240,11 @@ async function renderLesson(user, id) {
         </div>
         ${l.video_url ? `<iframe class="video" src="${esc(l.video_url)}" allowfullscreen></iframe>` : ''}
         <div class="lesson-body">${body}</div>
-        ${qs.length ? `<div class="step" id="check"><span class="pill">${qs.every(q => q.type === 'profile') ? 'Your answers' : 'Check yourself'}</span>
+        ${qs.length ? `<div class="step" id="check"><span class="pill">${testMeta ? 'Diagnostic' : qs.every(q => q.type === 'profile') ? 'Your answers' : 'Check yourself'}</span>
+          ${testMeta && !existing ? `<div class="timer card flat" style="position:sticky;top:70px;z-index:5;background:var(--night);color:#fff;padding:10px 14px;margin:8px 0"><b id="timer">${testMeta.minutes}:00</b> left · ${qs.length} questions · streams: ${testMeta.streams.map(s => STREAMS[s]).join(' and ')} · no hints, no going back</div>` : ''}
+          ${testMeta && existing ? `<div class="card flat" style="background:#f3f5f9"><b>Your diagnostic</b><ul>${Object.entries(perStream(existing.answers)).map(([s, r]) => `<li>${STREAMS[s]}: <b>${r.s}/${r.t}</b> (${Math.round(100 * r.s / r.t)}%)</li>`).join('')}</ul><p class="small muted">This is one of four inputs for your Stream Report; a low score here does not close a stream.</p></div>` : ''}
           ${renderQuestions(qs, existing ? existing.answers : undefined)}
-          ${existing ? `<p class="muted">${existing.total ? `You scored ${existing.score}/${existing.total}.` : 'Saved. Thank you for answering honestly.'}</p>` : '<p style="margin-top:14px"><button id="submit-q" class="primary">Check my answers</button></p>'}
+          ${existing ? `<p class="muted">${existing.total ? `You scored ${existing.score}/${existing.total}.` : 'Saved. Thank you for answering honestly.'}</p>` : `<p style="margin-top:14px"><button id="submit-q" class="primary">${testMeta ? 'Submit the test' : 'Check my answers'}</button></p>`}
         </div>` : (existing ? '<div class="step"><span class="pill ok">Done</span></div>' : '<div class="step"><button id="mark-read" class="primary">Mark as done</button></div>')}
       </div>
       <div class="card"><h3>Stuck on something in this lesson?</h3><p class="muted small">Ask ${window.Stickman ? Stickman.NAME : 'the tutor'}. A person reads every question and answers within a day.</p><textarea id="ask-text" placeholder="What is confusing? Be specific."></textarea><p style="margin-top:10px"><button id="ask-btn" class="secondary">Send question</button></p></div>
@@ -243,19 +262,26 @@ async function renderLesson(user, id) {
   });
   let deckTally = null;
   const ctx = { pb: null, user, lessonId: id, onDeck: t => { deckTally = t; toast('Noted. Now the three questions below.'); } };
+  if (testMeta) { window.addEventListener('beforeunload', e => { if (!existing && document.getElementById('timer')) { e.preventDefault(); e.returnValue = ''; } }, { once: true }); }
   document.querySelectorAll('[data-widget]').forEach(el => { const w = window.Widgets && Widgets[el.dataset.widget]; if (w) { try { w(el, ctx, el.dataset.arg); } catch (e) { console.error(e); } } });
   const save = async answers => {
     const { score, total } = grade(qs, answers);
-    await PB.create('attempts', { user: user.id, lesson: id, answers: deckTally ? { answers, tally: deckTally } : answers, score, total });
+    const meta = testMeta ? { streams: testMeta.streams, scores: perStream(answers) } : null;
+    await PB.create('attempts', { user: user.id, lesson: id, answers: (deckTally || meta) ? { answers, tally: deckTally ? deckTally.tally : undefined, meta } : answers, score, total });
     toast(total ? `Scored ${score}/${total}` : 'Saved'); await renderLesson(user, id);
     location.hash = location.hash; document.getElementById('check')?.scrollIntoView({ block: 'start' });
     if (window.Stickman && total) Stickman.react(score / total >= 0.75 ? 'good' : 'bad', 3500);
   };
   $('#submit-q')?.addEventListener('click', () => {
     const a = collectAnswers(qs);
-    if (a.some(x => x === null)) return toast('Answer every question first');
+    if (!testMeta && a.some(x => x === null)) return toast('Answer every question first');
+    if (testMeta && a.some(x => x === null) && !confirm('Some questions are blank. Submit anyway?')) return;
     save(a);
   });
+  if (testMeta && !existing && $('#timer')) {
+    let left = testMeta.minutes * 60; const tm = $('#timer');
+    const tick = setInterval(() => { left--; if (!document.getElementById('timer')) return clearInterval(tick); tm.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; if (left <= 0) { clearInterval(tick); toast('Time is up; submitting'); save(collectAnswers(qs)); } }, 1000);
+  }
   $('#mark-read')?.addEventListener('click', () => save([]));
   $('#listen')?.addEventListener('click', e => Speech.speak(l.title, l.body || '', e.target));
   $('#ask-btn').onclick = async () => {
@@ -355,7 +381,7 @@ async function renderParent(user) {
 /* ---------- content sync: content/*.json is the source of truth; admin visit upserts it ---------- */
 async function syncContent() {
   if (cache.synced) return; cache.synced = true;
-  const res = await fetch('content/week1.json?v=' + Date.now()); const content = await res.json();
+  const res = await fetch('content/lessons.json?v=' + Date.now()); const content = await res.json();
   const ws = await PB.all('weeks', { sort: 'number' }); const weekIds = {};
   let n = 0;
   for (const w of content.weeks) {
@@ -383,6 +409,41 @@ async function syncContent() {
   if (n) toast(`Content synced: ${n} item${n > 1 ? 's' : ''} updated`);
 }
 
+/* ---------- Stream Report draft: four inputs → editable HTML ---------- */
+const STREAM_PATHS = { pcm: 'engineering, architecture, data and computing, pure sciences', pcb: 'medicine, dentistry, pharmacy, biotechnology, research', commerce: 'chartered accountancy, finance, business, economics, management', humanities: 'law, civil services, psychology, journalism, design, teaching' };
+async function draftStreamReport(studentId) {
+  const [student, attempts, lessons] = await Promise.all([PB.getOne('users', studentId), PB.all('attempts', { filter: `user = "${studentId}"` }), PB.all('lessons', { expand: 'week' })]);
+  const L = (wk, track, order) => lessons.find(l => l.expand?.week?.number === wk && l.track === track && l.order === order);
+  const att = l => l && attempts.find(x => x.lesson === l.id);
+  const norm = x => { if (!x || !x.answers) return null; const a = x.answers; return Array.isArray(a) ? { answers: a } : { answers: a.answers || [], tally: a.tally && a.tally.tally ? a.tally.tally : a.tally, meta: a.meta }; };
+  const S = ['pcm', 'pcb', 'commerce', 'humanities']; const score = { pcm: 0, pcb: 0, commerce: 0, humanities: 0 }; const lines = []; let inputs = 0;
+  // 1. card deck
+  const deck = norm(att(L(1, 'stream', 1)));
+  if (deck && deck.tally) { inputs++; const max = Math.max(...S.map(s => deck.tally[s] || 0)) || 1; S.forEach(s => score[s] += 30 * (deck.tally[s] || 0) / max); lines.push(`<li><b>Interest cards:</b> ${S.map(s => `${STREAMS[s].split(' ')[0]} ${deck.tally[s] || 0}`).join(', ')} (out of 4 each).</li>`); }
+  // 2. taster reflections: last profile question, options 0-1 = interest, 2-3 = effort
+  const tasters = [[1, 'stream', 2, ['pcm']], [2, 'stream', 1, ['pcb']], [2, 'stream', 2, ['pcm', 'pcb']], [2, 'stream', 3, ['commerce']], [2, 'stream', 4, ['humanities']]];
+  const refl = [];
+  tasters.forEach(([w, t, o, ss]) => { const l = L(w, t, o); const x = norm(att(l)); if (!l || !x) return; const qs = l.questions || []; const pi = qs.findIndex(q => q.type === 'profile'); if (pi < 0) return; const v = x.answers[pi]; if (v === null || v === undefined) return; const pts = [25, 15, 5, 0][v] ?? 10; ss.forEach(s => score[s] += pts / ss.length); refl.push(`${esc(l.title)}: ${['interesting', 'worth the effort', 'hard work', 'boring'][v] || '—'}`); });
+  if (refl.length) { inputs++; lines.push(`<li><b>Taster reflections:</b> ${refl.join('; ')}.</li>`); }
+  // 3. diagnostic
+  const diag = norm(att(L(2, 'academic', 1)));
+  if (diag && diag.meta && diag.meta.scores) { inputs++; Object.entries(diag.meta.scores).forEach(([s, r]) => { score[s] += 30 * r.s / r.t; }); lines.push(`<li><b>Diagnostic test:</b> ${Object.entries(diag.meta.scores).map(([s, r]) => `${STREAMS[s].split(' ')[0]} ${r.s}/${r.t}`).join(', ')}.</li>`); }
+  // 4. own words (questionnaire profile q1 tags, q3 own pick)
+  const own = deck && deck.answers; const dl = L(1, 'stream', 1);
+  if (own && dl && dl.questions) { inputs++; const q1 = dl.questions[0], q3 = dl.questions[2]; const t1 = q1 && q1.tags && q1.tags[own[0]], t3 = q3 && q3.tags && q3.tags[own[2]]; if (S.includes(t1)) score[t1] += 7; if (S.includes(t3)) score[t3] += 8; lines.push(`<li><b>In their own words:</b> free Saturday → ${q1 && q1.options[own[0]] || '—'}; parents expect → ${dl.questions[1].options[own[1]] || '—'}; own pick → ${q3 && q3.options[own[2]] || '—'}.</li>`); }
+  const ranked = S.sort((x, y) => score[y] - score[x]); const top = ranked[0], second = ranked[1], gap = score[top] - score[second];
+  const first = (student.name || 'The student').split(' ')[0];
+  const html = `<h3>Stream Report for ${esc(student.name)}</h3>
+<p><b>Recommendation: ${STREAMS[top]}</b>${gap < 10 ? `, with ${STREAMS[second]} a close second. The two are near enough that ${first}'s own preference should decide.` : `. ${STREAMS[second]} is the clear second.`}</p>
+<p>This combines four inputs gathered over two weeks: the interest card deck, how each taster lesson felt, a timed diagnostic test, and ${first}'s own answers.</p>
+<ul>${lines.join('')}</ul>
+<p><b>What ${STREAMS[top]} leads to:</b> ${STREAM_PATHS[top]}.</p>
+<p><b>What to watch:</b> ${diag && diag.meta && diag.meta.scores && diag.meta.scores[top] && diag.meta.scores[top].s / diag.meta.scores[top].t < 0.6 ? `the diagnostic in ${STREAMS[top].split(' ')[0]} was under 60%; interest is there, foundations need the daily practice from week 3.` : `nothing alarming; keep the daily practice going and re-check at the week-6 review.`}</p>
+<p><b>Next step:</b> ${first} chooses a stream in the portal on Monday. The choice can be switched until 28 May without losing progress. A 15-minute call with the mentor is available if the family wants to talk it through.</p>
+<p class="small">Scores behind this (0–100): ${ranked.map(s => `${STREAMS[s].split(' ')[0]} ${Math.round(score[s])}`).join(' · ')}. Weighting: cards 30, taster feel 25, diagnostic 30, own words 15.</p>`;
+  return { html, note: `${inputs}/4 inputs found${inputs < 4 ? ' — the missing ones are listed as absent; edit before approving' : ''}. Read it, edit the wording, then approve.` };
+}
+
 /* ---------- admin ---------- */
 async function renderAdmin(user, tab = 'queue') {
   try { await syncContent(); } catch (e) { toast('Content sync failed: ' + e.message); }
@@ -405,8 +466,9 @@ async function renderAdmin(user, tab = 'queue') {
       <label>Student</label><select id="r-user">${students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>
       <div class="grid2"><div><label>Type</label><select id="r-type"><option value="weekly">Weekly</option><option value="stream">Stream recommendation</option><option value="final">Final</option></select></div>
       <div><label>Week</label><select id="r-week"><option value="">—</option>${ws.map(w => `<option value="${w.id}">Week ${w.number}</option>`).join('')}</select></div></div>
-      <label>Body (HTML or plain text)</label><textarea id="r-body" style="min-height:160px" placeholder="Draft it with Claude from the student's data, paste here, read it once, then approve."></textarea>
-      <p class="row" style="margin-top:10px"><button id="r-save">Save as draft</button><button id="r-save-approve" class="secondary">Save and approve</button></p></div>
+      <label>Body (HTML or plain text)</label><textarea id="r-body" style="min-height:160px" placeholder="Press 'Draft Stream Report' to compile the four inputs, or write your own."></textarea>
+      <p class="row" style="margin-top:10px"><button id="r-draft" class="secondary">Draft Stream Report from data</button><button id="r-save">Save as draft</button><button id="r-save-approve" class="secondary">Save and approve</button></p>
+      <div id="r-note" class="small muted"></div></div>
       <h2>All reports</h2><ul class="list">${reports.map(r => `<li data-id="${r.id}"><div><b>${esc(r.expand?.user?.name)}</b> · ${r.type}${r.expand?.week ? ' · week ' + r.expand.week.number : ''}<div class="small muted">${fmtDate(r.created)}</div></div><div class="row">${r.approved ? '<span class="pill ok">Approved</span>' : '<button class="r-approve ghost">Approve</button>'}${r.sent ? '<span class="pill ok">Sent</span>' : (r.approved ? '<button class="r-sent ghost">Mark sent</button>' : '')}</div></li>`).join('') || '<li class="muted">None yet.</li>'}</ul>`;
   } else if (tab === 'students') {
     const all = await PB.all('users', { sort: 'role,name', expand: 'parent' });
@@ -421,7 +483,7 @@ async function renderAdmin(user, tab = 'queue') {
     const byWeek = (a, b) => (a.expand?.week?.number || 0) - (b.expand?.week?.number || 0);
     const [ls, ss] = await Promise.all([PB.all('lessons', { expand: 'week', sort: 'track,order' }), PB.all('practice_sets', { expand: 'week', sort: 'stream,day' })]);
     ls.sort(byWeek); ss.sort(byWeek);
-    body = `<p class="muted small">Toggle approval. Content itself lives in <code>content/week1.json</code> in the repo; every deploy updates lessons automatically.</p>
+    body = `<p class="muted small">Toggle approval. Content itself lives in <code>content/lessons.json</code> in the repo; every deploy updates lessons automatically.</p>
       <h2>Lessons</h2><ul class="list">${ls.map(l => `<li data-col="lessons" data-id="${l.id}"><div>W${l.expand?.week?.number} <span class="pill ${l.track}">${TRACK[l.track]}</span> ${esc(l.title)}</div><button class="toggle ghost">${l.approved ? 'Approved ✓' : 'Approve'}</button></li>`).join('')}</ul>
       <h2>Practice sets</h2><ul class="list">${ss.map(s => `<li data-col="practice_sets" data-id="${s.id}"><div>W${s.expand?.week?.number} · ${s.stream} · day ${s.day} · ${esc(s.title)}</div><button class="toggle ghost">${s.approved ? 'Approved ✓' : 'Approve'}</button></li>`).join('')}</ul>`;
   }
@@ -436,6 +498,10 @@ async function renderAdmin(user, tab = 'queue') {
   document.querySelectorAll('.answer').forEach(b => b.onclick = async () => {
     const a = b.closest('.card').querySelector('.ans').value.trim(); if (!a) return toast('Write an answer first');
     await PB.update('tutor_questions', idOf(b), { answer: a, status: 'answered' }); toast('Answered'); renderAdmin(user, 'questions');
+  });
+  $('#r-draft')?.addEventListener('click', async () => {
+    const sid = $('#r-user').value; $('#r-note').textContent = 'Compiling…';
+    try { const d = await draftStreamReport(sid); $('#r-body').value = d.html; $('#r-type').value = 'stream'; $('#r-note').textContent = d.note; } catch (e) { $('#r-note').textContent = 'Could not draft: ' + e.message; }
   });
   const saveReport = async approved => {
     const body = $('#r-body').value.trim(); if (!body) return toast('Report is empty');
@@ -483,6 +549,7 @@ async function route() {
       case 'project': return renderProject(user);
       case 'ask': return renderAsk(user);
       case 'progress': return renderProgress(user);
+      case 'week': return renderHome(user, arg);
       default: return renderHome(user);
     }
   } catch (e) { view.innerHTML = `<div class="card"><p style="color:var(--danger)">Something went wrong: ${esc(e.message)}</p><p><a href="#home">Back home</a></p></div>`; }

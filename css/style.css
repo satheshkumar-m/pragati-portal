@@ -216,3 +216,14 @@ details summary { font-weight: 600; cursor: pointer; }
 .mentor-card .stickman.inline { width: 150px; } .mentor-card .stickman.inline .name { color: rgba(255,255,255,.7); }
 .mentor-card .stickman.inline .sm path { stroke: #fff; } .mentor-card .stickman.inline .sm .head > circle { stroke: #fff; } .mentor-card .stickman.inline .sm .hand { fill: #fff; } .mentor-card .stickman.inline .sm .face path { stroke: #1b2233 !important; }
 #view.wide > h1 { padding: 0 28px; }
+/* week 2 widgets */
+.pile { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.1); } .pile canvas { width: 100%; display: block; }
+.widget .pg.picked, .widget .tv.picked, .widget .pth.picked { background: var(--chalk); color: var(--ink); border-color: var(--chalk); }
+.widget .tv, .widget .pg, .widget .pth { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); padding: 7px 12px; }
+.widget .open, .widget .count, .widget .go, .widget .take, .widget .sub { background: var(--chalk); color: var(--ink); }
+.pb .tg { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; color: #fff; font-weight: 500; font-size: .95rem; cursor: pointer; } .pb .tg input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--chalk); }
+.pb .resp ol { padding-left: 1.2rem; } .pb .resp p { color: #fff; }
+.qm .turn { padding: 8px 12px; margin: 6px 0; border-radius: 10px; background: rgba(255,255,255,.06); } .qm .turn.you { background: rgba(255,209,102,.15); }
+.qm .q { border-top-color: rgba(255,255,255,.1); } .qm .qt { color: #fff; } .qm .opt { border-color: rgba(255,255,255,.18); color: #fff; } .qm .opt .k { background: rgba(255,255,255,.12); color: #fff; }
+.qm .opt:has(input:checked) { background: rgba(255,255,255,.1); border-color: var(--chalk); } .qm .opt:has(input:checked) .k { background: var(--chalk); color: var(--ink); }
+.king blockquote { color: #fff; }

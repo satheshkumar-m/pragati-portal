@@ -9,7 +9,7 @@ $msg = []; $err = '';
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES); }
 function seed(PDO $pdo, array &$msg): void {
-  $content = json_decode(file_get_contents(__DIR__ . '/content/week1.json'), true);
+  $content = json_decode(file_get_contents(__DIR__ . '/content/lessons.json'), true);
   $weekIds = [];
   foreach ($content['weeks'] as $w) {
     $st = $pdo->prepare('SELECT id FROM weeks WHERE number = ?'); $st->execute([$w['number']]); $id = $st->fetchColumn();

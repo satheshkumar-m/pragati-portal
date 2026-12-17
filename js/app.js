@@ -484,7 +484,7 @@ async function renderAdmin(user, tab = 'queue') {
     const [ls, ss] = await Promise.all([PB.all('lessons', { expand: 'week', sort: 'track,order' }), PB.all('practice_sets', { expand: 'week', sort: 'stream,day' })]);
     ls.sort(byWeek); ss.sort(byWeek);
     body = `<p class="muted small">Toggle approval. Content itself lives in <code>content/lessons.json</code> in the repo; every deploy updates lessons automatically.</p>
-      <h2>Lessons</h2><ul class="list">${ls.map(l => `<li data-col="lessons" data-id="${l.id}"><div>W${l.expand?.week?.number} <span class="pill ${l.track}">${TRACK[l.track]}</span> ${esc(l.title)}</div><button class="toggle ghost">${l.approved ? 'Approved ✓' : 'Approve'}</button></li>`).join('')}</ul>
+      <h2>Lessons</h2><ul class="list">${ls.map(l => `<li data-col="lessons" data-id="${l.id}"><div>W${l.expand?.week?.number} <span class="pill ${l.track}">${TRACK[l.track]}</span> <a href="#lesson/${l.id}">${esc(l.title)}</a></div><button class="toggle ghost">${l.approved ? 'Approved ✓' : 'Approve'}</button></li>`).join('')}</ul>
       <h2>Practice sets</h2><ul class="list">${ss.map(s => `<li data-col="practice_sets" data-id="${s.id}"><div>W${s.expand?.week?.number} · ${s.stream} · day ${s.day} · ${esc(s.title)}</div><button class="toggle ghost">${s.approved ? 'Approved ✓' : 'Approve'}</button></li>`).join('')}</ul>`;
   }
   view.innerHTML = `<h1>Admin</h1><div class="tabs">${tabs.map(t => `<button class="${t === tab ? 'active' : ''}" data-tab="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>${body}`;
@@ -541,7 +541,12 @@ async function route() {
   view.innerHTML = '<div class="card flat loading"><p class="muted">Loading…</p><p class="small muted slow" style="display:none">Waking the server — this only happens after a quiet spell.</p></div>'; view.classList.remove('wide');
   setTimeout(() => { const s = view.querySelector('.loading .slow'); if (s) s.style.display = ''; }, 2500);
   try {
-    if (user.role === 'admin') return renderAdmin(user, path && path !== 'home' ? path : 'queue');
+    if (user.role === 'admin') {
+      if (path === 'lesson') return renderLesson(user, arg);
+      if (path === 'practice') return renderPractice(user, arg);
+      if (path === 'week' || path === 'preview') return renderHome(user, arg);
+      return renderAdmin(user, ['queue', 'questions', 'reports', 'students', 'content'].includes(path) ? path : 'queue');
+    }
     if (user.role === 'parent') return renderParent(user);
     switch (path) {
       case 'lesson': return renderLesson(user, arg);

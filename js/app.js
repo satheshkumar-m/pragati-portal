@@ -433,6 +433,7 @@ async function draftStreamReport(studentId) {
   if (own && dl && dl.questions) { inputs++; const q1 = dl.questions[0], q3 = dl.questions[2]; const t1 = q1 && q1.tags && q1.tags[own[0]], t3 = q3 && q3.tags && q3.tags[own[2]]; if (S.includes(t1)) score[t1] += 7; if (S.includes(t3)) score[t3] += 8; lines.push(`<li><b>In their own words:</b> free Saturday → ${q1 && q1.options[own[0]] || '—'}; parents expect → ${dl.questions[1].options[own[1]] || '—'}; own pick → ${q3 && q3.options[own[2]] || '—'}.</li>`); }
   const ranked = S.sort((x, y) => score[y] - score[x]); const top = ranked[0], second = ranked[1], gap = score[top] - score[second];
   const first = (student.name || 'The student').split(' ')[0];
+  if (inputs < 2) return { html: `<h3>Stream Report for ${esc(student.name)}</h3><p><b>Not enough data yet.</b> Only ${inputs} of the four inputs (card deck, taster reflections, diagnostic, own words) have been completed. Ask ${first} to finish week 1 and the week-2 tasters, then draft again.</p>`, note: `${inputs}/4 inputs found — too few for a recommendation.` };
   const html = `<h3>Stream Report for ${esc(student.name)}</h3>
 <p><b>Recommendation: ${STREAMS[top]}</b>${gap < 10 ? `, with ${STREAMS[second]} a close second. The two are near enough that ${first}'s own preference should decide.` : `. ${STREAMS[second]} is the clear second.`}</p>
 <p>This combines four inputs gathered over two weeks: the interest card deck, how each taster lesson felt, a timed diagnostic test, and ${first}'s own answers.</p>

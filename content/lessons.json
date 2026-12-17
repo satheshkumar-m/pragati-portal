@@ -22,7 +22,7 @@
       "number": 4,
       "title": "Python with an AI pair-programmer",
       "unlock_date": "2027-05-10 00:00:00",
-      "summary": "Read code before you run it. Debug with AI. Ship a small working script."
+      "summary": "Debug with an AI without being fooled by it. Four build cards: a calculator, loops, a data story with a chart, and a tool of your own. Python runs in the browser; nothing to install."
     },
     {
       "number": 5,
@@ -1351,6 +1351,109 @@
       "video_url": "",
       "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">The last card has no AI in it. Read, publish, send the link.</p>\n<p>[[card:B6]]</p></div>",
       "questions": []
+    },
+    {
+      "week": 4,
+      "track": "ai",
+      "order": 1,
+      "title": "Debugging with AI",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>Four programs. Four errors. An AI will fix all four for you, and one of its fixes will be wrong in a way that runs perfectly.</b> If you cannot tell which, you will ship it.</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>For each program: predict the error, run it, read the last line of what Python says, describe that to the AI in one sentence, apply the fix, and then decide whether the output is <em>right</em>, not just whether it ran.</p>\n<p>[[widget:bug-hunt]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Python tells you what went wrong in a <b>traceback</b>; the useful line is the last one: the error type and the line number. The loop you just practised is the whole of debugging: <b>read the last line → describe the symptom (not your theory) → one fix at a time → test the output, not the absence of errors.</b></p>\n<p>Program 4 is why this lesson exists. An AI fix can compile, run and print a number, and still be wrong, because the model pattern-matched a bug that was not there. \"It runs\" is not \"it works\". You are the test.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Three questions.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Diary entry 2 of 3 is due Friday: one bug the AI introduced while you built B7–B10 (there will be one), and how you caught it.</p></div>",
+      "questions": [
+        {
+          "q": "Which line of a traceback do you read first?",
+          "options": [
+            "The first",
+            "The last: error type and line number",
+            "The middle",
+            "None, just ask the AI"
+          ],
+          "answer": 1,
+          "hint": "Bottom up.",
+          "explain": "The last line names the error and where; the lines above are the path to it."
+        },
+        {
+          "q": "Best thing to tell an AI when code fails?",
+          "options": [
+            "'It doesn't work'",
+            "Your theory of the cause",
+            "The exact error line and what you expected",
+            "Nothing, paste everything"
+          ],
+          "answer": 2,
+          "hint": "Symptom, not theory.",
+          "explain": "Symptoms are facts; theories bias the fix."
+        },
+        {
+          "q": "The AI's fix runs without errors. You are done when…",
+          "options": [
+            "It runs",
+            "The output matches what you predicted by hand",
+            "The AI says it is correct",
+            "It prints something"
+          ],
+          "answer": 1,
+          "hint": "Program 4.",
+          "explain": "Running is necessary, not sufficient. Check the result against a value you worked out yourself."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "pcm",
+            "none",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "track": "build",
+      "order": 1,
+      "title": "B7 · Hello, calculator",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">Your first program with an AI as the pair. Ten lines, and you can read every one.</p>\n<p>[[card:B7]]</p>\n<h3>Try it here</h3><p>Paste the AI's code over the starter and press Run. Nothing is installed; Python runs in this page.</p>\n<p>[[widget:pyrun:b7]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 4,
+      "track": "build",
+      "order": 2,
+      "title": "B8 · Loops do the boring part",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">Thirty scores, one question: which were under 60? A loop answers it in a blink.</p>\n<p>[[card:B8]]</p>\n<h3>Try it here</h3><p>Paste the AI's code over the starter and press Run. Nothing is installed; Python runs in this page.</p>\n<p>[[widget:pyrun:b8]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 4,
+      "track": "build",
+      "order": 3,
+      "title": "B9 · Data tells a story",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">Twelve months of Chennai air. Predict the worst month, then let the data answer.</p>\n<p>[[card:B9]]</p>\n<h3>Try it here</h3><p>Paste the AI's code over the starter and press Run. Nothing is installed; Python runs in this page.</p>\n<p>[[widget:pyrun:b9]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 4,
+      "track": "build",
+      "order": 4,
+      "title": "B10 · Your own small tool",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">The last card is yours to scope. Make something you would actually use.</p>\n<p>[[card:B10]]</p>\n<h3>Try it here</h3><p>Paste the AI's code over the starter and press Run. Nothing is installed; Python runs in this page.</p>\n<p>[[widget:pyrun:b10]]</p></div>",
+      "questions": []
     }
   ],
   "practice_sets": [
@@ -1502,6 +1605,62 @@
         "Did a family member reply? Screenshot it for Friday's checkpoint."
       ],
       "diary": "Three lines for Friday: what the AI got wrong while building, what you fixed yourself, what you would do differently."
+    },
+    {
+      "id": "B7",
+      "week": 4,
+      "title": "Hello, calculator",
+      "goal": "A 10-line Python program that averages your own marks, which you can read line by line.",
+      "prompt": "Write a short Python program (under 12 lines, no input(), no imports) that stores these marks in a list: [your marks], then prints the number of subjects, the average rounded to 1 decimal, and the highest mark. Add a one-line comment above each step saying what it does in plain English.",
+      "looks": "Three printed lines: Subjects, Average, Highest. The runner below has a starter you can compare with.",
+      "check": [
+        "Predict the average yourself first; does the program agree?",
+        "Is every line explained by its comment? If a line has no comment you understand, ask the AI 'what does line N do?'",
+        "Did it sneak in input() or an import? Remove them; they are not needed here."
+      ],
+      "diary": "One sentence: what does `len(marks)` give, and why divide by it?"
+    },
+    {
+      "id": "B8",
+      "week": 4,
+      "title": "Loops do the boring part",
+      "goal": "A loop that prints a times table, and a second loop that finds every practice score under 60 in a list of 30.",
+      "prompt": "Write Python (no input(), no imports) that: 1) prints the [number] times table from 1 to 10, one line each like '7 x 3 = 21'; 2) takes this list of 30 scores: [paste 30 numbers from your Progress page or make them up] and prints the ones under 60 and how many there are. Comment each step in plain English.",
+      "looks": "Ten table lines, then one line listing the low scores and a count.",
+      "check": [
+        "Count the under-60 scores by eye. Does the program's count match?",
+        "Change 60 to 70 and run again. Did the count change the way you expected?",
+        "Any line you cannot explain? Ask."
+      ],
+      "diary": "What would break if the list were empty? Try it."
+    },
+    {
+      "id": "B9",
+      "week": 4,
+      "title": "Data tells a story",
+      "goal": "Read a small table of real-looking data, find the worst and best month, and draw a chart.",
+      "prompt": "I have a CSV string in a variable called AIR_CSV with columns month,aqi (12 rows). Write Python using the csv and io modules to read it into a list, print the worst (highest AQI) and best month, and then call chart(values, labels, title) which already exists, with the 12 AQI values, the month names and a title. No other imports, no file reading, no input().",
+      "looks": "Two printed lines and a bar chart with December as the tallest bar.",
+      "check": [
+        "Before running: which month do you think is worst? Chennai air is worst in winter.",
+        "Does the chart's tallest bar match the printed worst month?",
+        "Swap AIR_CSV for IPL_CSV (columns team,won,lost) and chart the wins; which team tops?"
+      ],
+      "diary": "One line: a question this data cannot answer, however you chart it."
+    },
+    {
+      "id": "B10",
+      "week": 4,
+      "title": "Your own small tool",
+      "goal": "One tiny program that does something you would actually use: a unit converter, a quiz maker, or a streak counter.",
+      "prompt": "Write a short Python program (under 25 lines, no input(), no imports) that [describe your tool in one sentence, e.g. converts km to miles and Celsius to Fahrenheit for a list of values / asks 5 physics questions stored in a list and prints the score for a given list of answers / counts the longest streak of 1s in a list of daily yes/no values]. Use functions with clear names, comment each function, and print an example run at the end.",
+      "looks": "Something you could show a parent and explain in thirty seconds. Paste the finished code into the 'Things I built' section of your site as a second card (ask the AI to wrap it in a <pre> block).",
+      "check": [
+        "Run it with your own numbers. Right?",
+        "Rename one variable to something clearer yourself, without the AI.",
+        "Explain every function in one sentence each; that is Friday's checkpoint."
+      ],
+      "diary": "Which one line did you write yourself, without the AI?"
     }
   ]
 }

@@ -248,3 +248,10 @@ details summary { font-weight: 600; cursor: pointer; }
 .widget .pk { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); } .widget .pk:not(.secondary) { background: var(--on-dark); border-color: var(--on-dark); }
 
 .pill.build { background: #ecfdf5; color: #047857; }
+.py .pycode { width: 100%; min-height: 220px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #0b0d14; color: #e6e8ef; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 14px; resize: vertical; white-space: pre; tab-size: 4; }
+.py .run, .bh .askai, .bh .apply { background: var(--on-dark); color: #fff; }
+.widget .out { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #0b0d14; color: #c6f6d5; padding: 10px 12px; border-radius: 10px; margin: 0; min-height: 1.5em; }
+.widget .out.err { color: #fecaca; }
+.bh .code { white-space: pre-wrap; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,.08); padding: 12px 14px; border-radius: 10px; color: #e6e8ef; margin: 0; }
+.bh .ov { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); } .bh .sym { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #fff; margin-top: 6px; }
+.bh .turn { padding: 8px 12px; margin: 8px 0; border-radius: 10px; background: rgba(255,255,255,.06); } .bh .pattern { background: #fff; color: var(--ink); }

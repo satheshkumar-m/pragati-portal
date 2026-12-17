@@ -60,12 +60,12 @@ window.Stickman = (() => {
         <path class="scarf" d="M156 170 Q166 184 178 176 L176 170 Q166 178 158 164 Z" fill="#ffd166"/>
         <g class="head"><circle cx="198" cy="156" r="22" fill="#fff"/>
           <g class="crown" transform="rotate(20 198 156)"><path d="M182 137 L185 121 L193 131 L198 117 L203 131 L211 121 L214 137 Z" fill="#f4b400" stroke="#b8860b" stroke-width="2"/><circle cx="185.5" cy="121.5" r="2.2" fill="#ff5c8a" stroke="none"/><circle cx="198" cy="117.5" r="2.6" fill="#4fd1c5" stroke="none"/><circle cx="210.5" cy="121.5" r="2.2" fill="#ff5c8a" stroke="none"/></g>
-          <g class="face"><path d="M186 152 Q190 149 194 152" fill="none"/><path d="M202 152 Q206 149 210 152" fill="none"/><path d="M190 164 Q198 170 206 164" fill="none"/><text x="226" y="128" font-size="13" font-family="Public Sans, sans-serif" fill="#fff" stroke="none" class="zz">z z</text></g>
-          <g class="thought" opacity="0"><circle cx="226" cy="132" r="3" fill="#fff" stroke="none"/><circle cx="234" cy="122" r="5" fill="#fff" stroke="none"/><ellipse cx="252" cy="106" rx="22" ry="13" fill="#fff" stroke="none"/><text class="ttext" x="252" y="111" text-anchor="middle" font-size="13" font-weight="700" font-family="Public Sans, sans-serif" fill="#1b2233" stroke="none">?</text></g>
+          <g class="face"><path d="M186 152 Q190 149 194 152" fill="none"/><path d="M202 152 Q206 149 210 152" fill="none"/><path d="M190 164 Q198 170 206 164" fill="none"/><text x="226" y="128" font-size="13" font-family="Public Sans, sans-serif" fill="#667085" stroke="none" class="zz">z z</text></g>
+          <g class="thought" opacity="0"><circle cx="226" cy="132" r="3" fill="#1b1f2a" stroke="none"/><circle cx="234" cy="122" r="5" fill="#1b1f2a" stroke="none"/><ellipse cx="252" cy="106" rx="22" ry="13" fill="#1b1f2a" stroke="none"/><text class="ttext" x="252" y="111" text-anchor="middle" font-size="13" font-weight="700" font-family="-apple-system, Segoe UI, Roboto, sans-serif" fill="#fff" stroke="none">?</text></g>
         </g>
     </g>
     <g class="body-extra">
-      <g class="bubble" opacity="0"><rect x="0" y="-36" width="120" height="28" rx="10" fill="#fff"/><path d="M60 -8 l-6 8 l12 0 z" fill="#fff" stroke="none"/><text class="btext" x="60" y="-17" text-anchor="middle" font-size="12" font-weight="600" font-family="Public Sans, sans-serif" fill="#1b2233">…</text></g>
+      <g class="bubble" opacity="0"><rect x="0" y="-36" width="120" height="28" rx="10" fill="#1b1f2a"/><path d="M60 -8 l-6 8 l12 0 z" fill="#1b1f2a" stroke="none"/><text class="btext" x="60" y="-17" text-anchor="middle" font-size="12" font-weight="600" font-family="-apple-system, Segoe UI, Roboto, sans-serif" fill="#fff">…</text></g>
     </g>
   </g>
 </svg>`;
@@ -87,12 +87,10 @@ window.Stickman = (() => {
   @keyframes sm-jump-once { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-26px); } }
   @keyframes sm-jump-arms { 0%,100% { transform: rotate(0); } 40% { transform: rotate(150deg); } }
   .stickman.inline { position: static; display: block; width: 96px; margin: 0 auto 6px; }
-  .stickman .name { text-align: center; font: 600 12px "Public Sans", sans-serif; color: rgba(255,255,255,.7); margin-top: 2px; }
-  .stickman.inline .name { color: #4a5468; }
-  .sm path { stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-  .sm .head > circle { stroke: #fff; stroke-width: 5; }
-  .sm .hand { fill: #fff; }
-  .stickman.inline .sm path { stroke: #1b2233; } .stickman.inline .sm .head > circle { stroke: #1b2233; stroke-width: 4; } .stickman.inline .sm .hand { fill: #1b2233; }
+  .stickman .name { text-align: center; font: 600 12px -apple-system, "Segoe UI", Roboto, sans-serif; color: #667085; margin-top: 2px; }
+  .sm path { stroke: #1b1f2a; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sm .head > circle { stroke: #1b1f2a; stroke-width: 4.5; }
+  .sm .hand { fill: #1b1f2a; }
   .sm .face path { stroke: #1b2233 !important; stroke-width: 2.6; }
   .sm .crown path { stroke: #b8860b !important; stroke-width: 2 !important; } .sm .crown circle { stroke: none !important; }
   .sm .scarf { stroke: none !important; }
@@ -165,7 +163,6 @@ window.Stickman = (() => {
   .sm .lying.rest-think .face path:nth-child(1), .sm .lying.rest-think .face path:nth-child(2) { d: path("M186 150 Q190 154 194 150"); }
   .sm .lying.rest-wait .hand { animation: sm-tapfinger .35s ease-in-out 6 alternate; transform-box: fill-box; transform-origin: center; }
   @keyframes sm-tapfinger { from { transform: translateY(0); } to { transform: translateY(-4px); } } @keyframes sm-zz { 0%,100% { opacity: .2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-6px); } }
-  .stickman.inline .sm .lying .zz { fill: #1b2233; }
   .st-idle .arm.l { transform: rotate(8deg); } .st-idle .arm.r { transform: rotate(-8deg); }
   .st-talk .arm.r { animation: sm-gesture 1.2s ease-in-out infinite; }
   .st-talk .arm.r .fore { animation: sm-gesture-fore 1.2s ease-in-out infinite; }

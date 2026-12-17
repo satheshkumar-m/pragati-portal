@@ -228,3 +228,23 @@ details summary { font-weight: 600; cursor: pointer; }
 .qm .q { border-top-color: rgba(255,255,255,.1); } .qm .qt { color: #fff; } .qm .opt { border-color: rgba(255,255,255,.18); color: #fff; } .qm .opt .k { background: rgba(255,255,255,.12); color: #fff; }
 .qm .opt:has(input:checked) { background: rgba(255,255,255,.1); border-color: var(--chalk); } .qm .opt:has(input:checked) .k { background: var(--chalk); color: var(--ink); }
 .king blockquote { color: #fff; }
+
+/* builder */
+.builder { max-width: 1560px; margin: 0 auto; padding: 22px 28px; }
+.bhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 70vh; }
+@media (max-width: 1040px) { .bgrid { grid-template-columns: 1fr; } .builder { padding: 12px; } }
+.bpane { display: flex; flex-direction: column; }
+#b-code { flex: 1; min-height: 60vh; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--night-2); color: #e6e8ef; border: 0; border-radius: var(--r); padding: 14px; resize: vertical; white-space: pre; overflow: auto; }
+#b-preview { flex: 1; min-height: 60vh; width: 100%; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.bcard { border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin: 12px 0; background: #fff; }
+.bcard.done { border-color: var(--brand-2); }
+.bstep { padding: 10px 0; border-top: 1px dashed var(--line); } .bstep:first-of-type { border-top: 0; }
+.bstep b { color: var(--brand); } .bstep p, .bstep ul { margin: 6px 0 0; } .bstep ul { padding-left: 1.2rem; }
+.bcard .prompt { white-space: pre-wrap; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--accent-soft); color: var(--ink); padding: 12px 14px; border-radius: 10px; margin: 8px 0 0; }
+.bcard .ask { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .bcard .ask input { flex: 1; min-width: 200px; }
+.cr .code { white-space: pre-wrap; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,.08); padding: 12px 14px; border-radius: 10px; color: #e6e8ef; margin: 0; }
+.cr .ov { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); } .cr .next { background: var(--on-dark); color: #fff; padding: 6px 12px; }
+.widget .pk { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); } .widget .pk:not(.secondary) { background: var(--on-dark); border-color: var(--on-dark); }
+
+.pill.build { background: #ecfdf5; color: #047857; }

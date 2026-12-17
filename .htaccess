@@ -2,6 +2,9 @@ RewriteEngine On
 RewriteBase /
 # API routes
 RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+# student sites
+RewriteRule ^s/([a-z0-9-]+)/photo/?$ s.php?slug=$1&photo=1 [QSA,L]
+RewriteRule ^s/([a-z0-9-]+)/?$ s.php?slug=$1 [QSA,L]
 # never serve config or uploads directly
 <FilesMatch "^(config\.php|install\.lock)$">
   Require all denied

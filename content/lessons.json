@@ -16,7 +16,7 @@
       "number": 3,
       "title": "Choose your stream, build your website",
       "unlock_date": "2027-05-03 00:00:00",
-      "summary": "Lock your stream (you can switch until week 6). Build and publish a personal website with AI as your pair."
+      "summary": "Choose your stream with the door open till 28 May. Learn to read code before you run it. Then six build cards: by Friday your own website is live at its own address."
     },
     {
       "number": 4,
@@ -1177,6 +1177,180 @@
       "test": {
         "minutes": 20
       }
+    },
+    {
+      "week": 3,
+      "track": "stream",
+      "order": 1,
+      "title": "Pick, with an exit door",
+      "minutes": 15,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>Most Class 11 students never chose their stream. It was chosen for them, by a cousin's marks, a neighbour's opinion, or a form that had to be filled by Friday.</b> You have something they did not: two weeks of your own evidence.</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Your Stream Report, built from four inputs, is below. Read it. Then choose. The door stays open until 28 May: switching changes your daily practice and nothing else.</p>\n<p>[[widget:pick-stream]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>A decision made on evidence is still a decision; evidence narrows the choice, it does not make it. What the report cannot see: how a subject feels after three months, who your teachers will be, what your family needs. What it can see: where you leaned, where you scored, what you said. If the top two are close, pick the one you would rather spend a Sunday on.</p>\n<p class=\"muted small\">If you switch later, nothing is lost. Practice sets in the new stream start the next morning; your readiness score restarts for the new stream.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Two questions.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Paste your report's summary into an AI and ask: <em>\"Which stream should I pick?\"</em> Notice it either repeats your report back or hedges. It cannot know you. The decision is yours; write one line in your diary about what finally tipped it.</p></div>",
+      "questions": [
+        {
+          "q": "Your top two streams score within a few points of each other. The report's advice is to…",
+          "options": [
+            "Pick the one with higher marks in Class 10",
+            "Pick the one you would rather spend a Sunday on",
+            "Wait a year",
+            "Let a parent decide"
+          ],
+          "answer": 1,
+          "hint": "Interest predicts effort.",
+          "explain": "When evidence is close, preference decides; you will work harder at what you like."
+        },
+        {
+          "q": "You switch streams in week 5. What happens?",
+          "options": [
+            "You lose all progress",
+            "Practice sets change tomorrow; readiness restarts for the new stream",
+            "You must pay again",
+            "Nothing changes"
+          ],
+          "answer": 1,
+          "hint": "The door stays open till 28 May.",
+          "explain": "Only the practice track and readiness score follow the stream."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "track": "ai",
+      "order": 1,
+      "title": "Read before you run",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">1 · Hook</span>\n<p class=\"lead\"><b>This week an AI will write code for you and you will paste it into a page that goes live on the internet with your name on it.</b> One of the five snippets below does something you did not ask for. Can you spot it before running it?</p></div>\n<div class=\"step\"><span class=\"pill\">2 · Play</span>\n<p>Five snippets. For each: read, predict, then run it in the sandbox and see.</p>\n<p>[[widget:code-reader]]</p></div>\n<div class=\"step\"><span class=\"pill\">3 · Name it</span>\n<p>Code is a recipe: it takes something <b>in</b>, does steps, puts something <b>out</b>. You do not need to write it to read it; you need to ask, line by line, \"what does this take and what does it make?\" The dangerous lines are the ones that reach <b>outside</b>: <code>fetch</code>, forms that post somewhere, anything with a web address you did not type. AI-written code can contain those by accident; it copies patterns.</p>\n<p>Rule for the rest of this program: <b>never publish a line you cannot explain in one sentence.</b> If you cannot, ask the AI \"what does line N do?\", then decide.</p></div>\n<div class=\"step\"><span class=\"pill\">4 · Do it</span><p>Three questions.</p></div>\n<div class=\"step\"><span class=\"pill\">5 · AI twist</span>\n<p>Ask an AI to write a 10-line page that shows your name, then ask it \"explain every line to a 15-year-old\". Keep the explanation; you will need the habit on every build card this week.</p></div>",
+      "questions": [
+        {
+          "q": "`let x = \"5\" + 3;` gives…",
+          "options": [
+            "8",
+            "53",
+            "15",
+            "an error"
+          ],
+          "answer": 1,
+          "hint": "One of them is text.",
+          "explain": "Text plus number joins as text: \"53\". A classic AI-written bug."
+        },
+        {
+          "q": "Which line should stop you from pasting code into your site?",
+          "options": [
+            "A loop",
+            "A line that sends data to a web address you did not choose",
+            "A heading tag",
+            "A comment"
+          ],
+          "answer": 1,
+          "hint": "Reaching outside.",
+          "explain": "Anything that talks to another server with your data is the red flag."
+        },
+        {
+          "q": "You do not understand line 7 of what the AI wrote. Best move?",
+          "options": [
+            "Paste it anyway, it probably works",
+            "Delete the whole thing",
+            "Ask the AI what line 7 does, then decide",
+            "Ask a friend to paste it instead"
+          ],
+          "answer": 2,
+          "hint": "One sentence per line.",
+          "explain": "Understanding first, then publish."
+        },
+        {
+          "q": "Honest check: this lesson felt mostly like...",
+          "options": [
+            "Interesting, I'd do more of this",
+            "Fine, effort but worth it",
+            "Hard work I'd rather avoid",
+            "Boring"
+          ],
+          "type": "profile",
+          "tags": [
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "track": "build",
+      "order": 1,
+      "title": "B1 · A page about me",
+      "minutes": 30,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\"><b>By the end of this card you have a website.</b> Not a plan for one. Six parts; the AI writes, you check, you publish.</p>\n<p>[[card:B1]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 3,
+      "track": "build",
+      "order": 2,
+      "title": "B2 · Photo and colours",
+      "minutes": 20,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">Your face and your colours. The AI will try to make it look like every other AI page; don't let it.</p>\n<p>[[card:B2]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 3,
+      "track": "build",
+      "order": 3,
+      "title": "B3 · My stream and why",
+      "minutes": 25,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">The section parents will read first. In your voice, from your evidence, nothing invented.</p>\n<p>[[card:B3]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 3,
+      "track": "build",
+      "order": 4,
+      "title": "B4 · Things I built",
+      "minutes": 20,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">A shelf for your work. One thing on it today, more by June.</p>\n<p>[[card:B4]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 3,
+      "track": "build",
+      "order": 5,
+      "title": "B5 · Contact line and footer",
+      "minutes": 15,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">How people reach you, without giving away where you live.</p>\n<p>[[card:B5]]</p></div>",
+      "questions": []
+    },
+    {
+      "week": 3,
+      "track": "build",
+      "order": 6,
+      "title": "B6 · Publish and share",
+      "minutes": 15,
+      "video_url": "",
+      "body": "<div class=\"step\"><span class=\"pill\">Build card</span>\n<p class=\"lead\">The last card has no AI in it. Read, publish, send the link.</p>\n<p>[[card:B6]]</p></div>",
+      "questions": []
     }
   ],
   "practice_sets": [
@@ -1243,6 +1417,91 @@
           "explain": "Area under v–t = displacement."
         }
       ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "B1",
+      "week": 3,
+      "title": "A page about me",
+      "goal": "A one-page website that says who you are, in your words, live on the internet by the end of this card.",
+      "prompt": "Make me a complete single-file HTML page (HTML, CSS and any script in one file) for a personal website. I am [your first name], a Class 10 student in [your city]. Sections, in this order: a header with my name and the line \"Class 10, 2027 · Decide & Build\"; an \"About me\" section with these three facts in friendly sentences: [fact 1], [fact 2], [fact 3]; an empty \"My stream and why\" section with the text \"Coming soon\"; an empty \"Things I built\" section. Put an image tag for my photo in the header with src exactly {{photo}}. Use a clean modern look, readable on a phone, no external files, no frameworks. Return only the code.",
+      "looks": "A page with a coloured header, your name large, a round photo placeholder, three sections underneath. Nothing fancy yet.",
+      "check": [
+        "Is every fact about you actually true? The AI sometimes 'improves' facts.",
+        "Is the photo tag's src exactly {{photo}} (with the curly braces)? If it changed it, change it back.",
+        "Does it fit a phone? Narrow the preview to check."
+      ],
+      "diary": "Did the AI add anything you did not ask for? What?"
+    },
+    {
+      "id": "B2",
+      "week": 3,
+      "title": "Photo and colours",
+      "goal": "Your real photo in the header and a colour scheme you chose, not the AI's default.",
+      "prompt": "Here is my page: [paste your whole page]. Change the colour scheme to [two colours you like, e.g. deep green and cream]. Keep everything else exactly the same. Make sure the header photo is a circle, 120 px, with a white border. Return the complete updated file.",
+      "looks": "Same page, your colours. Use the Photo button in the Builder to upload a picture of yourself (under 2 MB); the preview shows it.",
+      "check": [
+        "Did any text change that should not have? Compare the About section word by word.",
+        "Is the contrast readable (dark text on light, or the reverse)?",
+        "Did it keep {{photo}}?"
+      ],
+      "diary": "One line: what did you have to ask twice for?"
+    },
+    {
+      "id": "B3",
+      "week": 3,
+      "title": "My stream and why",
+      "goal": "Two short paragraphs, in your voice, on the stream you chose and the evidence behind it, replacing 'Coming soon'.",
+      "prompt": "Here is my page: [paste your whole page]. Replace the \"My stream and why\" section's text with two short paragraphs in first person, plain language, no exaggeration, based only on these notes: [paste 4–6 lines from your Stream Report or your own reasons]. Do not add any achievement or fact that is not in my notes. Return the complete updated file.",
+      "looks": "The section now reads like you wrote it. If it sounds like a brochure, ask it to be plainer.",
+      "check": [
+        "Did it invent anything (a prize, a hobby, a plan) that is not in your notes? Delete it.",
+        "Would you say these sentences out loud to a friend? If not, rewrite them yourself.",
+        "Still {{photo}}?"
+      ],
+      "diary": "What did the AI add that was not true, if anything?"
+    },
+    {
+      "id": "B4",
+      "week": 3,
+      "title": "Things I built (placeholder)",
+      "goal": "A 'Things I built' section with one card for the ball-throw lesson and a space for the week-5 project.",
+      "prompt": "Here is my page: [paste your whole page]. In the \"Things I built\" section add two cards side by side on wide screens and stacked on phones: card 1 titled \"Why double the speed gives four times the height\" with the text \"A physics simulation I played with in week 1; I found the square pattern from my own throws.\"; card 2 titled \"My project\" with the text \"Coming in week 5.\" Keep the rest identical. Return the complete updated file.",
+      "looks": "Two neat cards. On a narrow preview they stack.",
+      "check": [
+        "Do the cards really stack on a phone width?",
+        "Did the AI change your colours back to its defaults? It does that.",
+        "Does the rest of the page still match?"
+      ]
+    },
+    {
+      "id": "B5",
+      "week": 3,
+      "title": "Contact line and footer",
+      "goal": "A footer with a way to reach you that is safe to publish: no phone number, no home address.",
+      "prompt": "Here is my page: [paste your whole page]. Add a footer with: \"Built by [first name] with an AI as the pair\", a mailto link using the email [an email your parent approves], and the year 2027. Do not include any phone number or address anywhere on the page. Return the complete updated file.",
+      "looks": "A quiet footer at the bottom, one link.",
+      "check": [
+        "Search the page for any phone number or address. Remove it if found.",
+        "Is the email one a parent agreed to publish?",
+        "Does the mailto link open your mail app in the preview?"
+      ],
+      "diary": "What is the one piece of personal information you decided NOT to put on the page, and why?"
+    },
+    {
+      "id": "B6",
+      "week": 3,
+      "title": "Publish and share",
+      "goal": "Your site is live at its own address and your family has seen it.",
+      "prompt": "(No AI for this card.) In the Builder: read the whole page once more, press Publish, open the live link, check it on your phone. Then send the link to your family WhatsApp group with one sentence about what you built.",
+      "looks": "The live address works on another device. The photo shows. Nothing is cut off on a phone.",
+      "check": [
+        "Open the link on a phone that is not logged in to the portal. Everything visible?",
+        "Any typo in your name or facts? Fix in the Builder, publish again.",
+        "Did a family member reply? Screenshot it for Friday's checkpoint."
+      ],
+      "diary": "Three lines for Friday: what the AI got wrong while building, what you fixed yourself, what you would do differently."
     }
   ]
 }

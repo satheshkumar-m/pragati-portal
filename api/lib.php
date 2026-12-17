@@ -16,6 +16,7 @@ function db(): PDO {
   $c = cfg(); if (!$c) fail(503, 'Not installed. Open /install.php');
   $dsn = 'mysql:host=' . ($c['db_host'] ?? '127.0.0.1') . ';port=' . ($c['db_port'] ?? 3306) . ';dbname=' . $c['db_name'] . ';charset=utf8mb4';
   $pdo = new PDO($dsn, $c['db_user'], $c['db_pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]);
+  try { ensure_schema($pdo); } catch (Throwable) {}
   return $pdo;
 }
 
@@ -40,6 +41,7 @@ const SCHEMA = [
   'submissions' => ['user' => 'rel:users', 'week' => 'rel:weeks', 'link' => 'text', 'notes' => 'text', 'file' => 'file', 'status' => 'text', 'feedback' => 'text', 'score' => 'int'],
   'tutor_questions' => ['user' => 'rel:users', 'lesson' => 'rel:lessons', 'question' => 'text', 'answer' => 'text', 'status' => 'text'],
   'reports' => ['user' => 'rel:users', 'week' => 'rel:weeks', 'type' => 'text', 'body' => 'text', 'approved' => 'bool', 'sent' => 'bool'],
+  'sites' => ['user' => 'rel:users', 'slug' => 'text', 'title' => 'text', 'html' => 'text', 'published' => 'bool', 'published_html' => 'text', 'versions' => 'json', 'cards' => 'json', 'photo' => 'file'],
 ];
 function col_type(string $col, string $f): ?string { return SCHEMA[$col][$f] ?? null; }
 function q(string $ident): string { return '`' . str_replace('`', '', $ident) . '`'; }
@@ -49,13 +51,19 @@ function create_schema(PDO $pdo): void {
     $defs = ['`id` VARCHAR(15) NOT NULL PRIMARY KEY', '`created` VARCHAR(30) NOT NULL', '`updated` VARCHAR(30) NOT NULL'];
     foreach ($fields as $f => $t) {
       $base = explode(':', $t)[0];
-      $sql = match ($base) { 'int' => 'INT NULL', 'bool' => 'TINYINT(1) NOT NULL DEFAULT 0', 'json' => 'LONGTEXT NULL', 'text' => in_array($f, ['body', 'notes', 'answer', 'question', 'feedback', 'summary']) ? 'LONGTEXT NULL' : 'VARCHAR(500) NULL', 'secret' => 'VARCHAR(255) NULL', 'file' => 'VARCHAR(255) NULL', 'rel' => 'VARCHAR(15) NULL', default => 'TEXT NULL' };
+      $sql = match ($base) { 'int' => 'INT NULL', 'bool' => 'TINYINT(1) NOT NULL DEFAULT 0', 'json' => 'LONGTEXT NULL', 'text' => in_array($f, ['body', 'notes', 'answer', 'question', 'feedback', 'summary', 'html', 'published_html']) ? 'LONGTEXT NULL' : 'VARCHAR(500) NULL', 'secret' => 'VARCHAR(255) NULL', 'file' => 'VARCHAR(255) NULL', 'rel' => 'VARCHAR(15) NULL', default => 'TEXT NULL' };
       $defs[] = q($f) . ' ' . $sql;
     }
     $pdo->exec('CREATE TABLE IF NOT EXISTS ' . q($col) . ' (' . implode(', ', $defs) . ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
     foreach ($fields as $f => $t) { if (str_starts_with($t, 'rel:')) { try { $pdo->exec('CREATE INDEX ' . q('ix_' . $col . '_' . $f) . ' ON ' . q($col) . ' (' . q($f) . ')'); } catch (Throwable) {} } }
   }
   try { $pdo->exec('CREATE UNIQUE INDEX `ux_users_email` ON `users` (`email`)'); } catch (Throwable) {}
+  try { $pdo->exec('CREATE UNIQUE INDEX `ux_sites_slug` ON `sites` (`slug`)'); } catch (Throwable) {}
+}
+function ensure_schema(PDO $pdo): void {
+  // cheap migration: create any table that is missing (new collections added after install)
+  $have = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+  if (count(array_diff(array_keys(SCHEMA), $have))) create_schema($pdo);
 }
 
 /* ---------- auth ---------- */
@@ -132,6 +140,7 @@ function scope_sql(string $col, ?array $u, array &$params): string {
       $params[] = $me; $params[] = $me; return '(`user` = ? OR `user` IN (SELECT id FROM `users` WHERE `parent` = ?))';
     case 'tutor_questions': $params[] = $me; return '`user` = ?';
     case 'reports': $params[] = $me; $params[] = $me; return '(`approved` = 1 AND (`user` = ? OR `user` IN (SELECT id FROM `users` WHERE `parent` = ?)))';
+    case 'sites': $params[] = $me; $params[] = $me; return '(`user` = ? OR `user` IN (SELECT id FROM `users` WHERE `parent` = ?))';
   }
   return '0';
 }
@@ -139,7 +148,7 @@ function can_create(string $col, ?array $u, array $data): bool {
   if (is_admin($u)) return true;
   switch ($col) {
     case 'users': return ($data['role'] ?? '') !== 'admin';
-    case 'attempts': case 'practice_attempts': case 'submissions': case 'tutor_questions': return $u && ($data['user'] ?? '') === $u['id'];
+    case 'attempts': case 'practice_attempts': case 'submissions': case 'tutor_questions': case 'sites': return $u && ($data['user'] ?? '') === $u['id'];
   }
   return false;
 }
@@ -147,7 +156,7 @@ function can_update(string $col, ?array $u, array $row, array $data): bool {
   if (is_admin($u)) return true; if (!$u) return false;
   switch ($col) {
     case 'users': return $row['id'] === $u['id'] && !isset($data['role']) && !isset($data['parent']);
-    case 'attempts': case 'practice_attempts': case 'submissions': return ($row['user'] ?? '') === $u['id'];
+    case 'attempts': case 'practice_attempts': case 'submissions': case 'sites': return ($row['user'] ?? '') === $u['id'];
   }
   return false;
 }

@@ -78,7 +78,7 @@ try {
       if (!isset($row['role'])) $row['role'] = 'student';
     }
     $cols = array_keys($row); $st = db()->prepare('INSERT INTO ' . q($col) . ' (' . implode(',', array_map('q', $cols)) . ') VALUES (' . implode(',', array_fill(0, count($cols), '?')) . ')');
-    try { $st->execute(array_values($row)); } catch (PDOException $e) { if (str_contains($e->getMessage(), 'Duplicate')) fail(400, 'That email is already registered'); throw $e; }
+    try { $st->execute(array_values($row)); } catch (PDOException $e) { if (str_contains($e->getMessage(), 'Duplicate')) fail(400, $col === 'sites' ? 'That site name is taken' : 'That email is already registered'); throw $e; }
     ok(out($col, fetch_one($col, $row['id'])), 200);
   }
   /* ---- update ---- */
@@ -89,6 +89,13 @@ try {
     foreach (SCHEMA[$col] as $f => $t) {
       if (!array_key_exists($f, $b) || $f === 'password_hash') continue; $base = explode(':', $t)[0]; $v = $b[$f];
       $upd[$f] = match ($base) { 'bool' => (int)(filter_var($v, FILTER_VALIDATE_BOOLEAN)), 'int' => $v === null || $v === '' ? null : (int)$v, 'json' => is_string($v) ? $v : json_encode($v, JSON_UNESCAPED_UNICODE), 'file' => $row[$f], default => $v === null ? null : (string)$v };
+    }
+    foreach (SCHEMA[$col] as $f => $t) {
+      if ($t !== 'file' || empty($_FILES[$f]['tmp_name']) || !is_uploaded_file($_FILES[$f]['tmp_name'])) continue;
+      if ($_FILES[$f]['size'] > 10 * 1024 * 1024) fail(400, 'File too large (10 MB max)');
+      $safe = preg_replace('/[^A-Za-z0-9._-]/', '_', basename($_FILES[$f]['name'])); $name = $id . '_' . $safe;
+      if (!is_dir(dirname(__DIR__) . '/uploads')) mkdir(dirname(__DIR__) . '/uploads', 0755, true);
+      move_uploaded_file($_FILES[$f]['tmp_name'], dirname(__DIR__) . '/uploads/' . $name); $upd[$f] = $name;
     }
     if ($col === 'users' && !empty($b['password'])) { if (strlen((string)$b['password']) < 8) fail(400, 'Password must be at least 8 characters'); $upd['password_hash'] = password_hash((string)$b['password'], PASSWORD_DEFAULT); }
     $sets = implode(', ', array_map(fn($k) => q($k) . ' = ?', array_keys($upd)));

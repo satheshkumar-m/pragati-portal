@@ -6,7 +6,7 @@ const fmtDate = d => d ? new Date(d.replace(' ', 'T')).toLocaleDateString('en-IN
 let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2500); };
 const go = h => { location.hash = h; };
 const STREAMS = { pcm: 'PCM (Engineering)', pcb: 'PCB (Medical)', commerce: 'Commerce', humanities: 'Humanities', undecided: 'Not decided yet' };
-const TRACK = { stream: 'Stream', ai: 'AI', academic: 'Class 11' };
+const TRACK = { stream: 'Stream', ai: 'AI', build: 'Build', academic: 'Class 11' };
 
 const cache = {};
 async function weeks() {
@@ -92,7 +92,7 @@ async function setLang(user, l) {
 function ensureScript(name, glob) {
   return new Promise(res => { if (window[glob]) return res(); const s = document.createElement('script'); s.src = `js/${name}.js?v=${Date.now()}`; s.onload = res; s.onerror = res; document.head.appendChild(s); });
 }
-const helpersReady = Promise.all([ensureScript('widgets', 'Widgets'), ensureScript('stickman', 'Stickman')]);
+const helpersReady = Promise.all([ensureScript('widgets', 'Widgets'), ensureScript('stickman', 'Stickman'), ensureScript('builder', 'Builder')]);
 
 /* ---------- read aloud (browser speech; replaced by pre-rendered audio later) ---------- */
 const Speech = (() => {
@@ -150,7 +150,7 @@ async function renderHome(user, weekNo) {
   let lessons = [], todaySet = null;
   if (cw) {
     lessons = await PB.all('lessons', { filter: `week = "${cw.id}"` });
-    const TO = { stream: 0, ai: 1, academic: 2 }; lessons.sort((x, y) => (TO[x.track] - TO[y.track]) || (x.order - y.order));
+    const TO = { stream: 0, ai: 1, build: 2, academic: 3 }; lessons.sort((x, y) => (TO[x.track] - TO[y.track]) || (x.order - y.order));
     const stream = user.stream && user.stream !== 'undecided' ? user.stream : 'pcm';
     const sets = await PB.all('practice_sets', { filter: `week = "${cw.id}" && stream = "${stream}"`, sort: 'day' });
     const doneSets = new Set(pAttempts.map(a => a.set));
@@ -183,6 +183,7 @@ async function renderHome(user, weekNo) {
       <div class="card stats"><div class="stat"><b>${user.streak || 0}</b><span>day streak</span></div><div class="stat"><b>${doneLessons.size}</b><span>lessons done</span></div><div class="stat"><b>${pAvg === null ? '–' : pAvg + '%'}</b><span>practice avg</span></div></div>
       ${cw ? `<div class="card"><h3>Today's practice</h3>${todaySet ? `<p>${esc(todaySet.title)} · ${todaySet.questions.length} questions · about 20 minutes</p><a class="btn primary" href="#practice/${todaySet.id}">Start practice</a>` : `<p class="muted">${cw.number < 3 ? 'Daily practice starts in week 3, after you pick a stream.' : 'All sets for this week are done. Nice.'}</p>`}</div>
       <div class="card"><h3>Friday checkpoint</h3>${latestSub ? `<p>Status: <span class="pill ${latestSub.status === 'approved' ? 'ok' : latestSub.status === 'revise' ? 'warn' : ''}">${latestSub.status}</span>${latestSub.feedback ? `<br><span class="small">Feedback: ${esc(latestSub.feedback)}</span>` : ''}</p>` : '<p class="muted">Not submitted yet. Due Friday.</p>'}<a class="btn secondary" href="#project">Submit or update</a></div>` : ''}
+      <div class="card"><h3>My site</h3><p class="muted small">Your own page, built with an AI as the pair, live on our server.</p><a class="btn secondary" href="#builder">Open the Builder</a></div>
       <div class="card"><h3>Stuck on something?</h3><p class="muted small">A person reads every question and answers within a day.</p><a class="btn secondary" href="#ask">Ask Abhi</a></div>
       <div class="card mentor-card"><div id="home-mentor"></div></div>
     </aside>
@@ -215,17 +216,18 @@ async function renderLesson(user, id) {
     testMeta = { streams, minutes: l.test.minutes || 20 };
     qs = streams.flatMap(s => (qs[s] || []).map(q => ({ ...q, stream: s })));
   }
-  const body = (l.body || '').replace(/<p>\s*\[\[widget:([a-z0-9-]+)(?::([a-z0-9-]+))?\]\]\s*<\/p>|\[\[widget:([a-z0-9-]+)(?::([a-z0-9-]+))?\]\]/g, (m, x, xa, y, ya) => `<div data-widget="${x || y}" data-arg="${xa || ya || ''}"></div>`);
+  const body = (l.body || '').replace(/<p>\s*\[\[widget:([a-z0-9-]+)(?::([a-z0-9-]+))?\]\]\s*<\/p>|\[\[widget:([a-z0-9-]+)(?::([a-z0-9-]+))?\]\]/g, (m, x, xa, y, ya) => `<div data-widget="${x || y}" data-arg="${xa || ya || ''}"></div>`)
+    .replace(/<p>\s*\[\[card:([A-Z]+[0-9]+)\]\]\s*<\/p>|\[\[card:([A-Z]+[0-9]+)\]\]/g, (m, x, y) => `<div data-card="${x || y}"></div>`);
   TEST_MODE = !!testMeta;
   const perStream = (ans) => { const r = {}; qs.forEach((q, i) => { if (!q.stream) return; r[q.stream] = r[q.stream] || { s: 0, t: 0 }; r[q.stream].t++; if (ans[i] === q.answer) r[q.stream].s++; }); return r; };
-  const stepNames = testMeta ? ['Instructions', 'Test'] : ['Hook', 'Play', 'Name it', 'Do it', 'AI twist'];
-  const trackName = { stream: 'Stream taster', ai: 'AI', academic: 'Class 11' }[l.track];
+  const stepNames = testMeta ? ['Instructions', 'Test'] : l.track === 'build' ? ['Build card'] : ['Hook', 'Play', 'Name it', 'Do it', 'AI twist'];
+  const trackName = { stream: 'Stream taster', ai: 'AI', build: 'Build card', academic: 'Class 11' }[l.track];
   view.classList.add('wide');
   view.innerHTML = `
   <div class="lesson-wrap">
     <aside class="rail">
       <a class="back" href="#home">← Week ${l.expand?.week?.number || ''}</a>
-      <ol id="rail-steps">${stepNames.map(s => `<li>${s}</li>`).join('')}<li>Check yourself</li></ol>
+      <ol id="rail-steps">${stepNames.map(s => `<li>${s}</li>`).join('')}${l.track === 'build' ? '' : '<li>Check yourself</li>'}</ol>
       <div class="mentor" id="rail-mentor"></div>
     </aside>
     <div class="main">
@@ -240,7 +242,7 @@ async function renderLesson(user, id) {
         </div>
         ${l.video_url ? `<iframe class="video" src="${esc(l.video_url)}" allowfullscreen></iframe>` : ''}
         <div class="lesson-body">${body}</div>
-        ${qs.length ? `<div class="step" id="check"><span class="pill">${testMeta ? 'Diagnostic' : qs.every(q => q.type === 'profile') ? 'Your answers' : 'Check yourself'}</span>
+        ${l.track === 'build' ? '' : qs.length ? `<div class="step" id="check"><span class="pill">${testMeta ? 'Diagnostic' : qs.every(q => q.type === 'profile') ? 'Your answers' : 'Check yourself'}</span>
           ${testMeta && !existing ? `<div class="timer card flat" style="position:sticky;top:70px;z-index:5;background:var(--night);color:#fff;padding:10px 14px;margin:8px 0"><b id="timer">${testMeta.minutes}:00</b> left · ${qs.length} questions · streams: ${testMeta.streams.map(s => STREAMS[s]).join(' and ')} · no hints, no going back</div>` : ''}
           ${testMeta && existing ? `<div class="card flat" style="background:#f3f5f9"><b>Your diagnostic</b><ul>${Object.entries(perStream(existing.answers)).map(([s, r]) => `<li>${STREAMS[s]}: <b>${r.s}/${r.t}</b> (${Math.round(100 * r.s / r.t)}%)</li>`).join('')}</ul><p class="small muted">This is one of four inputs for your Stream Report; a low score here does not close a stream.</p></div>` : ''}
           ${renderQuestions(qs, existing ? existing.answers : undefined)}
@@ -264,6 +266,7 @@ async function renderLesson(user, id) {
   const ctx = { pb: null, user, lessonId: id, onDeck: t => { deckTally = t; toast('Noted. Now the three questions below.'); } };
   if (testMeta) { window.addEventListener('beforeunload', e => { if (!existing && document.getElementById('timer')) { e.preventDefault(); e.returnValue = ''; } }, { once: true }); }
   document.querySelectorAll('[data-widget]').forEach(el => { const w = window.Widgets && Widgets[el.dataset.widget]; if (w) { try { w(el, ctx, el.dataset.arg); } catch (e) { console.error(e); } } });
+  document.querySelectorAll('[data-card]').forEach(el => { if (window.Builder) Builder.card(el, ctx, el.dataset.card).catch(e => console.error(e)); });
   const save = async answers => {
     const { score, total } = grade(qs, answers);
     const meta = testMeta ? { streams: testMeta.streams, scores: perStream(answers) } : null;
@@ -546,6 +549,7 @@ async function route() {
       if (path === 'lesson') return renderLesson(user, arg);
       if (path === 'practice') return renderPractice(user, arg);
       if (path === 'week' || path === 'preview') return renderHome(user, arg);
+      if (path === 'builder') { await helpersReady; return Builder.page(user); }
       return renderAdmin(user, ['queue', 'questions', 'reports', 'students', 'content'].includes(path) ? path : 'queue');
     }
     if (user.role === 'parent') return renderParent(user);
@@ -555,6 +559,7 @@ async function route() {
       case 'project': return renderProject(user);
       case 'ask': return renderAsk(user);
       case 'progress': return renderProgress(user);
+      case 'builder': await helpersReady; return Builder.page(user);
       case 'week': return renderHome(user, arg);
       default: return renderHome(user);
     }
